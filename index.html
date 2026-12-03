@@ -53,7 +53,8 @@ body.fs #bar{opacity:0}body.fs #bar:hover{opacity:1}
     <div id="info"><img id="cov" alt="" hidden><div id="tag"></div><div><div id="ttl"></div><div id="art"></div></div></div>
     <div id="lyr"></div>
   </div>
-  <div id="bar"><button id="bmenu">Menu</button><span id="hint"></span><span><button id="bfs" title="Volledig scherm">⛶</button> <button id="bprev">◀</button> <button id="bnext">▶</button></span></div>
+  <div id="bar"><button id="bmenu">Menu</button><span id="hint"></span><span id="offw" hidden><button data-d="-0.5">−0.5</button> <button data-d="-0.1">−0.1</button> <span id="offv" title="Lyrics te vroeg? Verhoog de offset. Te laat? Verlaag hem."></span> <button data-d="0.1">+0.1</button> <button data-d="0.5">+0.5</button></span>
+  <span><button id="bfs" title="Volledig scherm">⛶</button> <button id="bprev">◀</button> <button id="bnext">▶</button></span></div>
 </section>
 
 <script>
@@ -138,6 +139,22 @@ function cover(s,cb){
   document.head.appendChild(el);
 }
 
+const lrcCache={};
+function setLyr(sg){
+  const off=Number(sg.offset)||0;
+  const apply=t=>{lines=parse(t);if(off)lines.forEach(l=>{if(l.t!=null)l.t+=off});act=-2;renderLyr();offUI()};
+  if(sg.lyrics)return apply(sg.lyrics);
+  lines=[{x:"Lyrics zoeken…",t:null}];act=-2;renderLyr();
+  const key=sg.artist+"|"+sg.title,go=t=>{if(song===sg)apply(t||"Geen lyrics gevonden.")};
+  if(key in lrcCache)return go(lrcCache[key]);
+  const nm=x=>String(x||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+  fetch(`https://lrclib.net/api/search?track_name=${encodeURIComponent(sg.title)}&artist_name=${encodeURIComponent(sg.artist)}`)
+    .then(r=>r.json()).then(rs=>{
+      const ok=rs.filter(r=>r.syncedLyrics),all=rs.filter(r=>r.plainLyrics);
+      const b=(sg.album&&ok.find(r=>nm(r.albumName).includes(nm(sg.album))))||ok[0]||all[0];
+      const t=b?(b.syncedLyrics||b.plainLyrics):"";lrcCache[key]=t;go(t)})
+    .catch(()=>go(""));
+}
 function center(el){const c=$("lyr");c.scrollTo({top:el.offsetTop-c.clientHeight/2+el.clientHeight/2,behavior:"smooth"})}
 function renderLyr(){
   const el=$("lyr");el.innerHTML="";
@@ -167,16 +184,28 @@ function build(L){
   return s;
 }
 
+function offUI(){
+  const timed=song&&!sync&&lines.some(l=>l.t!=null);
+  $("offw").hidden=!timed;
+  if(timed)$("offv").textContent="offset "+(Number(song.offset)||0).toFixed(1)+" s";
+}
+function shift(d){
+  if(!song||sync||!lines.some(l=>l.t!=null))return;
+  song.offset=Math.round(((Number(song.offset)||0)+d)*10)/10;
+  lines.forEach(l=>{if(l.t!=null)l.t=Math.round((l.t+d)*100)/100});
+  act=-2;offUI();
+}
 function hint(msg){
+  offUI();
   $("hint").textContent=msg||(sync?"SYNC: Enter = regel stempelen · Backspace = ongedaan · C = kopiëren · Esc = stoppen":
-    "Spatie / → volgende · ← terug · F volledig scherm"+(song?" · S sync-modus":""));
+    "Spatie / → volgende · ← terug · F volledig scherm"+(song?" · S sync · -/+ of [ ] lyrics-timing":""));
 }
 function show(n){
   i=Math.max(0,Math.min(slides.length-1,n));const s=slides[i];
   if(player&&ready&&playing)player.stopVideo();
   playing=false;song=null;sync=null;
   $("card").hidden=s.t==="song";$("song").hidden=s.t!=="song";
-  if(s.t==="song"){song=s.s;lines=parse(song.lyrics);act=-2;renderLyr();$("lyr").scrollTop=0;
+  if(s.t==="song"){song=s.s;setLyr(s.s);$("lyr").scrollTop=0;
     $("tag").textContent=s.tag;$("tag").hidden=s.tag==="★";$("ttl").textContent=song.title;$("art").textContent=song.artist;$("cov").hidden=true;cover(song,u=>{if(song===s.s&&u){$("cov").src=u;$("cov").hidden=false}});load()}
   else{$("card").classList.toggle("txt",!!s.txt);$("big").textContent=s.big;$("small").textContent=s.small||""}
   clearTimeout(preTimer);preTimer=setTimeout(preload,s.t==="song"?4000:0);
@@ -189,7 +218,7 @@ $("cov").onerror=()=>{$("cov").hidden=true};
 const next=()=>show(i+1),prev=()=>show(i-1);
 
 const nb=f=>{let k=f;while(k<lines.length&&!lines[k].x)k++;return k};
-function startSync(){lines.forEach(l=>l.t=null);sync={n:nb(0)};renderLyr();$("lyr").scrollTop=0;load();hint()}
+function startSync(){song.offset=0;lines.forEach(l=>l.t=null);sync={n:nb(0)};renderLyr();$("lyr").scrollTop=0;load();hint()}
 function endSync(){sync=null;act=-2;renderLyr();load();hint()}
 function stamp(){if(sync.n>=lines.length)return;lines[sync.n].t=player.getCurrentTime();sync.n=nb(sync.n+1);renderLyr();if(lines[sync.n])center(lines[sync.n].el)}
 function undo(){let k=sync.n-1;while(k>=0&&!(lines[k].x&&lines[k].t!=null))k--;if(k>=0){lines[k].t=null;sync.n=k;renderLyr();center(lines[k].el)}}
@@ -205,8 +234,13 @@ document.addEventListener("keydown",e=>{
   else if(k==="ArrowLeft"||k==="PageUp")prev();
   else if(k.toLowerCase()==="f")fs();
   else if(k.toLowerCase()==="s"&&song)startSync();
+  else if(k==="-"||k==="_")shift(-.5);
+  else if(k==="+"||k==="=")shift(.5);
+  else if(k==="["||k==="{")shift(-.1);
+  else if(k==="]"||k==="}")shift(.1);
   else return;e.preventDefault();
 });
+$("offw").onclick=e=>{const b=e.target.closest("button");if(b)shift(+b.dataset.d)};
 $("bfs").onclick=fs;$("card").onclick=next;$("bnext").onclick=next;$("bprev").onclick=prev;
 $("bmenu").onclick=()=>{if(player&&ready)player.stopVideo();[0,1].forEach(n=>rd[n]&&players[n].stopVideo());pre=null;clearTimeout(preTimer);playing=false;song=null;sync=null;$("stage").hidden=true;$("menu").hidden=false};
 const LISTS=[],errs=[];
