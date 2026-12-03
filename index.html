@@ -21,6 +21,7 @@ button:hover{border-color:var(--accent)}
 #song{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:1.2vh;padding:2vh 3vw 0}
 #vw{position:relative;flex:none;width:min(100%,calc(54vh*16/9));aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
 #vw iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.w{position:absolute;inset:0}#w1{visibility:hidden}
 #err{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#bbb;z-index:2;pointer-events:none}
 #err a{pointer-events:auto;color:var(--accent)}
 #info{display:flex;flex:none;gap:16px;align-items:center;width:min(100%,calc(54vh*16/9))}
@@ -45,7 +46,7 @@ body.fs #bar{opacity:0}body.fs #bar:hover{opacity:1}
 <section id="stage" hidden>
   <div id="card"><div id="big"></div><div id="small"></div></div>
   <div id="song" hidden>
-    <div id="vw"><div id="yt"></div><div id="err"></div></div>
+    <div id="vw"><div class="w" id="w0"><div id="yt"></div></div><div class="w" id="w1"><div id="yt2"></div></div><div id="err"></div></div>
     <div id="info"><img id="cov" alt="" hidden><div id="tag"></div><div><div id="ttl"></div><div id="art"></div></div></div>
     <div id="lyr"></div>
   </div>
@@ -58,91 +59,106 @@ body.fs #bar{opacity:0}body.fs #bar:hover{opacity:1}
    - Elke lijst: name, songs (de top 20, #1 EERST) en honorable (max. 5).
    - De slideshow telt zelf af: eerst de honorable mentions, dan 20 → 1.
    - youtube: plak de volledige link. start/end: "1:05" of seconden.
-   - cover: (optioneel) link naar een afbeelding. Zonder cover zoekt de
+   - album: (optioneel) albumnaam, bv. "The Greatest Fear". Helpt de pagina
+     de juiste hoes te kiezen als een nummer op meerdere releases staat.
+   - cover: (optioneel) link of bestandspad (bv. "covers/naam.jpg") naar een afbeelding. Zonder cover zoekt de
      pagina zelf de hoes via iTunes, en anders de YouTube-thumbnail.
    - lyrics: mag gewoon tekst zijn, of regels met tijdstempel: [0:32] tekst
      Tijdstempels maak je makkelijk met de sync-modus (toets S bij een nummer).
    ===================================================================== */
 const LISTS = [
   {
-    name: "Bjorn",
+    name: "Test-lijst",
     songs: [
       {
         title: "Whisper Of A Dream", artist: "Holding Absence",
         youtube: "https://youtu.be/o7QbtEsO3zE", start: "0:30", end: "1:20",
-        lyrics: `[00:08.06]A shadow in the darkness, a whisper of a dream
-[00:14.69]I know it's far away, but there's a hope 'cause I believe
-[00:21.02]A slowly-fading memory, an underwater scream
-[00:27.78]I know it's far away, but there is peace for me
-[00:59.68]I saw a god, I saw a god offering me perfection
-[01:06.26]In a neon, in a neon, in a neon reflection
-[01:12.53]He pulled me awake as swift as he came
-[01:15.73]His wings took flight, never saw him again
-[01:19.54]And now I find myself alone, left to wonder if
-[01:24.67]The mannequins could speak
-[01:29.85]Surely they would use their lungs and scream
-[01:38.69]The cogs have begun to spin, a mite tunneled in my skin
-[01:44.48]It's hard to be whole, I'm mending a soul that I had broken
-[01:51.73]Or should I rejoin the rest and sleep through my innocence?
-[01:57.66]Being a human's more of a burden than I was hoping
-[02:08.00]Than I was hoping
-[02:18.07]I saw a god, I-I saw a god
-[02:21.19]I-I saw a god, but he looked and turned away
-[02:24.41]Pathetic and cold, an orphan alone in the open
-[02:31.07]I begged him to stay with me in the grey
-[02:33.90]Inanimate like a bird in a cage
-[02:37.85]But now I have no doubt at all
-[02:41.44]Yeah, I know that if
-[02:43.05]The mannequins could speak
-[02:48.27]Surely they would kick and fucking scream
-[02:57.07]The cogs have begun to spin, a mite tunneled in my skin
-[03:02.84]It's hard to be whole, I'm mending a soul that I had broken
-[03:10.07]Or should I rejoin the rest and sleep through my innocence?
-[03:15.97]Being a human's more of a burden than I was hoping
-[03:23.98]The sky cracked beneath my feet
-[03:27.53]Splitting at the seams
-[03:30.63]A shadow in the darkness
-[03:33.88]A whisper of a dream
-[03:50.16]A shadow in the darkness, a whisper of a dream
-[03:56.52]I know it's far away, but there's a hope 'cause I believe
-[04:03.07]A slowly-fading memory, an underwater scream
-[04:09.82]I know it's far away, but there is peace for me`
+        lyrics: `A shadow in the darkness, a whisper of a dream
+I know it's far away, but there's a hope, 'cause I believe
+A slowly fading memory, an underwater scream
+I know it's far away, but there is peace for me
+
+I saw a god, I saw a god
+Offering me perfection
+In a neon, in a neon
+In a neon reflection
+He pulled me awake, as swift as he came
+His wings took flight, never saw him again
+And now, I find myself alone, left to wonder
+If the mannequins could speak
+Surely, they would use their lungs and scream
+
+The cogs have begun to spin, a mite tunneled in my skin
+It's hard to be whole, I'm mending a soul that I had broken
+Or should I rejoin the rest and sleep through my innocence?
+Being a human is more of a burden than I was hoping
+Than I was hoping
+
+I saw a god, I saw a god
+I saw a god, but he looked and turned away
+I'm pathetic and cold, an orphan alone
+In the open
+I begged him to stay with me in the grey
+Inanimate like a bird in a cage
+But now I have no doubt at all
+Yeah, I know that if the mannequins could speak
+Surely, they would kick and fucking scream
+
+The cogs have begun to spin, a mite tunneled in my skin
+It's hard to be whole, I'm mending a soul that I had broken
+Or should I rejoin the rest and sleep through my innocence?
+Being a human is more of a burden than I was hoping
+
+The sky cracked beneath my feet
+Splitting at the seams
+A shadow in the darkness
+A whisper of a dream
+
+A shadow in the darkness, a whisper of a dream
+I know it's far away, but there's a hope, 'cause I believe
+A slowly fading memory, an underwater scream
+I know it's far away, but there is peace for me`
       },
       {
         title: "Bad Moons", artist: "American Football",
         youtube: "https://youtu.be/iQYXy_czQVg", start: "0:45", end: "2:00",
-        lyrics: `[00:48.07] Surprise!
-[00:51.53] I'm just two little boys in a trench coat with plastic knives
-[00:58.77] I'm scared and I don't want to grow up
-[01:06.10] I only feel alive at night so during the day I cover my eyes
-[01:49.67] Surprise!
-[01:53.34] I've been so many boys in this trench coat
-[01:56.56] Ask my ex-wife - she met Dr. Jekyll and Mr. Hide
-[02:07.66] (I know that should be a "Y" but none of my "Whys" ever get answered)
-[02:24.91] Under bad moons I'm a bad bone
-[02:38.99] I've got some bad news - I only feel alive when I'm alone
-[03:00.84] I lost my way in the dark
-[03:05.72] Precious time
-[03:08.58] My moral line
-[03:14.33] I lost everything in the dark
-[03:19.24] Friends for life
-[03:22.75] A wilted wife
-[03:26.74] And every last one of my sharp knives
-[04:08.19] I lost my mind in the dark
-[04:11.40] I told all my lies in the dark
-[04:14.80] I poured my drinks in the dark
-[04:18.16] I explored new kinks in the dark
-[04:21.36] I found every vein in the dark
-[04:25.33] I hid my shame in the dark
-[04:29.25] I got turned on in the dark
-[04:32.24] I was so far gone in the dark
-[04:35.72] I bit my tongue in the dark
-[04:38.98] I collapsed a lung in the dark
-[04:42.39] I held my breath in the dark
-[04:46.10] I welcomed death in the dark
-[04:49.65] I slit my wrists in the dark
-[04:53.30] I didn't exist in the dark until I found you in the dark
-[05:01.07] `
+        lyrics: `Surprise
+I'm just two little boys in a trench coat with plastic knives
+I'm scared and I don't want to grow up
+I only feel alive at night, so during the day I cover my eyes
+
+Surprise
+I've been so many boys in this trench coat
+Ask my ex-wife, she met Dr. Jekyll and Mr. Hide
+I know, I know, I know that should be a, "Y"
+But none of my, "Whys" ever get answered
+
+Under bad moons, I'm a bad bone
+I've got some bad news, I only feel alive when I'm alone
+
+I lost my way in the dark
+Precious time
+My moral line
+I lost everything in the dark
+Friends for life
+A wilted wife
+And every last one of my sharp knives
+
+I lost my mind in the dark
+I told all my lies in the dark
+I poured my drinks in the dark
+I explored new kinks in the dark
+I found every vein in the dark
+I hid my shame in the dark
+I got turned on in the dark
+I was so far gone in the dark
+I bit my tongue in the dark
+I collapsed a lung in the dark
+I held my breath in the dark
+I welcomed death in the dark
+I slit my wrists in the dark
+I didn't exist in the dark
+Until I found you in the dark`
       },
     ],
     honorable: [
@@ -195,13 +211,18 @@ const fmt=t=>{const m=Math.floor(t/60);return m+":"+(t-m*60).toFixed(1).padStart
 const parse=txt=>String(txt||"").split("\n").map(r=>{const m=r.match(/^\s*\[(\d+):(\d+(?:\.\d+)?)\]\s*(.*)$/);return m?{x:m[3],t:+m[1]*60+ +m[2]}:{x:r.trim(),t:null}});
 
 let slides=[],i=0,song=null,lines=[],act=-2,sync=null,player=null,ready=false,playing=false,endT=null,failTimer=null;
+let players=[null,null],rd=[false,false],pi=0,pre=null,preTimer=null;
 
 window.onYouTubeIframeAPIReady=()=>{
   const v={rel:0,playsinline:1,modestbranding:1};
   if(/^https?:/.test(location.protocol))v.origin=location.origin;
-  player=new YT.Player("yt",{width:"100%",height:"100%",playerVars:v,events:{
-    onReady:()=>{ready=true;clearTimeout(failTimer);if(song)load()},
-    onError:e=>{$("err").innerHTML=`Deze video kan hier niet worden afgespeeld (code ${e.data}). <a href="https://youtu.be/${ytId(song&&song.youtube)}" target="_blank" rel="noopener">Open op YouTube</a>`}}});
+  const mk=(div,n)=>new YT.Player(div,{width:"100%",height:"100%",playerVars:v,events:{
+    onReady:()=>{rd[n]=true;
+      if(n===pi){player=players[n];ready=true;clearTimeout(failTimer);if(song)load()}
+      if(rd[0]&&rd[1]&&!song)preload()},
+    onStateChange:e=>{if(pre&&n===pre.n&&n!==pi&&e.data===1)players[n].pauseVideo()},
+    onError:e=>{if(n===pi)$("err").innerHTML=`Deze video kan hier niet worden afgespeeld (code ${e.data}). <a href="https://youtu.be/${ytId(song&&song.youtube)}" target="_blank" rel="noopener">Open op YouTube</a>`;else if(pre&&pre.n===n)pre=null}}});
+  players[0]=mk("yt",0);players[1]=mk("yt2",1);player=players[0];
 };
 const sc=document.createElement("script");sc.src="https://www.youtube.com/iframe_api";document.head.appendChild(sc);
 
@@ -212,22 +233,44 @@ function load(){
   if(!ready){$("err").textContent="YouTube laden…";clearTimeout(failTimer);
     failTimer=setTimeout(()=>{if(!ready)$("err").textContent="YouTube kon niet laden. Open dit bestand in een gewone browser via https:// of een lokale server (niet in een voorbeeldvenster)."},6000);return}
   const a=sync?0:secs(song.start)||0,b=sync?null:secs(song.end);
+  endT=b;playing=true;
+  if(!sync&&pre&&pre.key===id+"|"+a+"|"+b){
+    pi=pre.n;pre=null;player=players[pi];vis();
+    player.unMute();player.seekTo(a,true);player.playVideo();return;
+  }
   const o={videoId:id,startSeconds:a};if(b)o.endSeconds=b;
-  endT=b;player.loadVideoById(o);playing=true;
+  player.unMute();player.loadVideoById(o);
 }
 
+function vis(){$("w0").style.visibility=pi===0?"visible":"hidden";$("w1").style.visibility=pi===1?"visible":"hidden"}
+function preload(){
+  if(!rd[0]||!rd[1])return;
+  let k=i+1;while(k<slides.length&&slides[k].t!=="song")k++;
+  if(k>=slides.length)return;
+  const s=slides[k].s,id=ytId(s.youtube);if(!id)return;
+  const a=secs(s.start)||0,b=secs(s.end),key=id+"|"+a+"|"+b;
+  if(pre&&pre.key===key)return;
+  const n=1-pi,p=players[n];
+  pre={n,key};p.mute();
+  const o={videoId:id,startSeconds:a};if(b)o.endSeconds=b;
+  p.loadVideoById(o);
+}
 const covCache={};
 function cover(s,cb){
   if(s.cover)return cb(s.cover);
-  const key=s.artist+"|"+s.title;
+  const key=s.artist+"|"+s.title+"|"+(s.album||"");
   if(key in covCache)return cb(covCache[key]);
   const id=ytId(s.youtube),fb=id?`https://i.ytimg.com/vi/${id}/hqdefault.jpg`:"";
   const fn="_itc"+Math.random().toString(36).slice(2),el=document.createElement("script");
   const done=u=>{delete window[fn];el.remove();covCache[key]=u;cb(u)};
   const t=setTimeout(()=>done(fb),4000);
-  window[fn]=d=>{clearTimeout(t);const r=d.results&&d.results[0];done(r?r.artworkUrl100.replace("100x100","600x600"):fb)};
+  window[fn]=d=>{clearTimeout(t);
+    const nm=x=>String(x||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+    const ok=(d.results||[]).filter(r=>nm(r.artistName).includes(nm(s.artist))&&nm(r.trackName).startsWith(nm(s.title)));
+    const r=(s.album&&ok.find(r=>nm(r.collectionName).includes(nm(s.album))))||ok[0];
+    done(r?r.artworkUrl100.replace("100x100","600x600"):fb)};
   el.onerror=()=>{clearTimeout(t);done(fb)};
-  el.src=`https://itunes.apple.com/search?term=${encodeURIComponent(s.artist+" "+s.title)}&entity=song&limit=1&callback=${fn}`;
+  el.src=`https://itunes.apple.com/search?term=${encodeURIComponent(s.artist+" "+s.title)}&entity=song&limit=25&callback=${fn}`;
   document.head.appendChild(el);
 }
 
@@ -272,6 +315,7 @@ function show(n){
   if(s.t==="song"){song=s.s;lines=parse(song.lyrics);act=-2;renderLyr();$("lyr").scrollTop=0;
     $("tag").textContent=s.tag;$("tag").hidden=s.tag==="★";$("ttl").textContent=song.title;$("art").textContent=song.artist;$("cov").hidden=true;cover(song,u=>{if(song===s.s&&u){$("cov").src=u;$("cov").hidden=false}});load()}
   else{$("card").classList.toggle("txt",!!s.txt);$("big").textContent=s.big;$("small").textContent=s.small||""}
+  clearTimeout(preTimer);preTimer=setTimeout(preload,s.t==="song"?4000:0);
   hint();
 }
 const fs=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
@@ -300,7 +344,7 @@ document.addEventListener("keydown",e=>{
   else return;e.preventDefault();
 });
 $("bfs").onclick=fs;$("card").onclick=next;$("bnext").onclick=next;$("bprev").onclick=prev;
-$("bmenu").onclick=()=>{if(player&&ready)player.stopVideo();playing=false;song=null;sync=null;$("stage").hidden=true;$("menu").hidden=false};
+$("bmenu").onclick=()=>{if(player&&ready)player.stopVideo();[0,1].forEach(n=>rd[n]&&players[n].stopVideo());pre=null;clearTimeout(preTimer);playing=false;song=null;sync=null;$("stage").hidden=true;$("menu").hidden=false};
 $("lists").innerHTML="";
 LISTS.forEach(L=>{const b=document.createElement("button");b.innerHTML=`${L.name} <small>(${Math.min(L.songs.length,MAXT)} + ${Math.min(L.honorable.length,MAXH)})</small>`;
   b.onclick=()=>{if($("fsck").checked&&!document.fullscreenElement)fs();slides=build(L);$("menu").hidden=true;$("stage").hidden=false;show(0)};$("lists").appendChild(b)});
