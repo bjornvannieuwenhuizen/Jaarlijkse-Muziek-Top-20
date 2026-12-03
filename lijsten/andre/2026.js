@@ -13,7 +13,7 @@ export default {
   songs: [
     {
       title: "Machine", artist: "Architects",
-      youtube: "https://youtu.be/z5e-Fud8Nxs?si=ssl-5NTmIkwRfDQf", start: "1:56", end: "4:14", offset: "-3,4"
+      youtube: "https://youtu.be/z5e-Fud8Nxs?si=ssl-5NTmIkwRfDQf", start: "1:56", end: "4:14", offset: -7.9
     },
     // { ...volgend nummer... },
   ],
