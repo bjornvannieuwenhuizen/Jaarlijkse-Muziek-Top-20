@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top 20’s – Slideshow</title>
+<style>
+:root{--bg:#0b0b0c;--text:#f2f1ec;--muted:#8d8c85;--accent:#fb923c;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;color:var(--text);background:#1d1d1b;border:1px solid #333;border-radius:8px;padding:8px 16px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+#menu{max-width:520px;margin:12vh auto;padding:0 24px}
+#menu h1{font-size:2rem;margin:0 0 20px}#menu button{display:block;width:100%;text-align:left;margin-bottom:10px;padding:14px 18px;font-size:1.1rem}
+#menu small{color:var(--muted)}
+#stage{height:100%;display:flex;flex-direction:column}
+#card{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;padding:24px}
+#big{font-size:clamp(4rem,22vw,20rem);font-weight:800;line-height:1;color:var(--accent)}
+#card.txt #big{font-size:clamp(2.5rem,8vw,7rem);color:var(--text)}
+#small{margin-top:20px;font-size:clamp(1rem,2.4vw,2rem);color:var(--muted)}
+#song{flex:1;min-height:0;display:grid;grid-template-columns:1.15fr 1fr;gap:3vw;padding:3vw}
+@media (max-width:800px){#song{grid-template-columns:1fr;grid-template-rows:auto 1fr}}
+#vw{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+#vw iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#err{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#bbb;z-index:2;pointer-events:none}
+#err a{pointer-events:auto;color:var(--accent)}
+#info{display:flex;gap:18px;align-items:center;margin-top:16px}
+#tag{font-size:clamp(2.5rem,6vw,5rem);font-weight:800;color:var(--accent);min-width:1.4ch}
+#ttl{font-size:clamp(1.2rem,2.6vw,2.2rem);font-weight:700}#art{color:var(--muted);font-size:clamp(1rem,1.8vw,1.5rem)}
+#lyr{position:relative;overflow-y:auto;padding:35vh 0;scrollbar-width:none;font-size:clamp(18px,2.3vw,34px);line-height:1.45}
+#lyr.static{padding:.5em 0;scrollbar-width:thin}
+.ln{opacity:.3;transition:opacity .3s,transform .3s;transform-origin:left}
+.ln.on{opacity:1;transform:scale(1.04)}
+.static .ln{opacity:.9}
+.gap{height:.8em}
+.sync .ln{opacity:.5}.sync .ln.done{opacity:1;color:var(--accent)}.sync .ln.nxt{opacity:1;outline:2px dashed var(--accent);outline-offset:4px}
+#bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;opacity:.55;font-size:.85rem;color:var(--muted)}
+#bar:hover{opacity:1}
+</style>
+</head>
+<body>
+<section id="menu"><h1>Top 20’s</h1><div id="lists"></div><p><small>Kies een lijst om de slideshow te starten.</small></p></section>
+<section id="stage" hidden>
+  <div id="card"><div id="big"></div><div id="small"></div></div>
+  <div id="song" hidden>
+    <div><div id="vw"><div id="yt"></div><div id="err"></div></div>
+      <div id="info"><div id="tag"></div><div><div id="ttl"></div><div id="art"></div></div></div></div>
+    <div id="lyr"></div>
+  </div>
+  <div id="bar"><button id="bmenu">Menu</button><span id="hint"></span><span><button id="bprev">◀</button> <button id="bnext">▶</button></span></div>
+</section>
+
+<script>
+/* =====================================================================
+   HIER VOEG JE JE EIGEN DATA TOE
+   - Elke lijst: name, songs (de top 20, #1 EERST) en honorable (max. 5).
+   - De slideshow telt zelf af: eerst de honorable mentions, dan 20 → 1.
+   - youtube: plak de volledige link. start/end: "1:05" of seconden.
+   - lyrics: mag gewoon tekst zijn, of regels met tijdstempel: [0:32] tekst
+     Tijdstempels maak je makkelijk met de sync-modus (toets S bij een nummer).
+   ===================================================================== */
+const LISTS = [
+  {
+    name: "Test-lijst",
+    songs: [
+      {
+        title: "Whisper Of A Dream", artist: "Holding Absence",
+        youtube: "https://youtu.be/o7QbtEsO3zE", start: "0:30", end: "1:20",
+        lyrics: `A shadow in the darkness, a whisper of a dream
+I know it's far away, but there's a hope, 'cause I believe
+A slowly fading memory, an underwater scream
+I know it's far away, but there is peace for me
+
+I saw a god, I saw a god
+Offering me perfection
+In a neon, in a neon
+In a neon reflection
+He pulled me awake, as swift as he came
+His wings took flight, never saw him again
+And now, I find myself alone, left to wonder
+If the mannequins could speak
+Surely, they would use their lungs and scream
+
+The cogs have begun to spin, a mite tunneled in my skin
+It's hard to be whole, I'm mending a soul that I had broken
+Or should I rejoin the rest and sleep through my innocence?
+Being a human is more of a burden than I was hoping
+Than I was hoping
+
+I saw a god, I saw a god
+I saw a god, but he looked and turned away
+I'm pathetic and cold, an orphan alone
+In the open
+I begged him to stay with me in the grey
+Inanimate like a bird in a cage
+But now I have no doubt at all
+Yeah, I know that if the mannequins could speak
+Surely, they would kick and fucking scream
+
+The cogs have begun to spin, a mite tunneled in my skin
+It's hard to be whole, I'm mending a soul that I had broken
+Or should I rejoin the rest and sleep through my innocence?
+Being a human is more of a burden than I was hoping
+
+The sky cracked beneath my feet
+Splitting at the seams
+A shadow in the darkness
+A whisper of a dream
+
+A shadow in the darkness, a whisper of a dream
+I know it's far away, but there's a hope, 'cause I believe
+A slowly fading memory, an underwater scream
+I know it's far away, but there is peace for me`
+      },
+      {
+        title: "Bad Moons", artist: "American Football",
+        youtube: "https://youtu.be/iQYXy_czQVg", start: "0:45", end: "2:00",
+        lyrics: `Surprise
+I'm just two little boys in a trench coat with plastic knives
+I'm scared and I don't want to grow up
+I only feel alive at night, so during the day I cover my eyes
+
+Surprise
+I've been so many boys in this trench coat
+Ask my ex-wife, she met Dr. Jekyll and Mr. Hide
+I know, I know, I know that should be a, "Y"
+But none of my, "Whys" ever get answered
+
+Under bad moons, I'm a bad bone
+I've got some bad news, I only feel alive when I'm alone
+
+I lost my way in the dark
+Precious time
+My moral line
+I lost everything in the dark
+Friends for life
+A wilted wife
+And every last one of my sharp knives
+
+I lost my mind in the dark
+I told all my lies in the dark
+I poured my drinks in the dark
+I explored new kinks in the dark
+I found every vein in the dark
+I hid my shame in the dark
+I got turned on in the dark
+I was so far gone in the dark
+I bit my tongue in the dark
+I collapsed a lung in the dark
+I held my breath in the dark
+I welcomed death in the dark
+I slit my wrists in the dark
+I didn't exist in the dark
+Until I found you in the dark`
+      },
+    ],
+    honorable: [
+      {
+        title: "Highs and Lows", artist: "Citizen",
+        youtube: "https://youtu.be/j8APlgvLV6o", start: "0:00", end: "1:00",
+        lyrics: `Fears grow old with the heart
+In the soul, you let it go
+You can't have your left foot tripping up
+On itself all the way home
+
+You're gonna bleed me dry - on the floor
+I don't want to leave right now, so I won't
+
+Crowded mind, never once trusted it
+Never once
+You can't have your left foot tripping up
+On itself all the way home again
+
+Write your fictions, steal your coffins
+If you're talking it, well, then you better live it
+Mouthing off at your reflection
+If you're talking it, then you better live it
+
+Are you coming clean right now?
+Ebb and flow
+Give me something good - overlooked
+Use your voice as a weapon, it'll turn on you eventually
+Oh, so just give it to me straight
+Are you coming clean right now?
+Highs and lows
+
+Making bets you can't afford
+When the truth's a lie, you beg for more
+And now you can't have your left foot tripping up
+On itself all the way home
+
+Are you gonna leave right now? On your own?
+Just give it to me straight - ebb and flow
+Trapped between what's been and what's been seen
+You are making it real anyway
+So give it to me straight
+Just give it to me straight - highs and lows`
+      },
+    ],
+  },
+  // { name: "Top 20 – Emo", songs: [ {...}, ... ], honorable: [ {...} ] },
+];
+/* ===================== HIERMEE HOEF JE NIETS TE DOEN ===================== */
+
+const MAXT=20,MAXH=5,$=id=>document.getElementById(id);
+const ytId=u=>(String(u||"").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/)||[])[1];
+const secs=t=>t==null||t===""?null:typeof t==="number"?t:String(t).split(":").reduce((a,p)=>a*60+Number(p),0);
+const fmt=t=>{const m=Math.floor(t/60);return m+":"+(t-m*60).toFixed(1).padStart(4,"0")};
+const parse=txt=>String(txt||"").split("\n").map(r=>{const m=r.match(/^\s*\[(\d+):(\d+(?:\.\d+)?)\]\s*(.*)$/);return m?{x:m[3],t:+m[1]*60+ +m[2]}:{x:r.trim(),t:null}});
+
+let slides=[],i=0,song=null,lines=[],act=-2,sync=null,player=null,ready=false,playing=false,endT=null,failTimer=null;
+
+window.onYouTubeIframeAPIReady=()=>{
+  const v={rel:0,playsinline:1,modestbranding:1};
+  if(/^https?:/.test(location.protocol))v.origin=location.origin;
+  player=new YT.Player("yt",{width:"100%",height:"100%",playerVars:v,events:{
+    onReady:()=>{ready=true;clearTimeout(failTimer);if(song)load()},
+    onError:e=>{$("err").innerHTML=`Deze video kan hier niet worden afgespeeld (code ${e.data}). <a href="https://youtu.be/${ytId(song&&song.youtube)}" target="_blank" rel="noopener">Open op YouTube</a>`}}});
+};
+const sc=document.createElement("script");sc.src="https://www.youtube.com/iframe_api";document.head.appendChild(sc);
+
+function load(){
+  $("err").textContent="";
+  const id=ytId(song.youtube);
+  if(!id){$("err").textContent="Geen video beschikbaar";return}
+  if(!ready){$("err").textContent="YouTube laden…";clearTimeout(failTimer);
+    failTimer=setTimeout(()=>{if(!ready)$("err").textContent="YouTube kon niet laden. Open dit bestand in een gewone browser via https:// of een lokale server (niet in een voorbeeldvenster)."},6000);return}
+  const a=sync?0:secs(song.start)||0,b=sync?null:secs(song.end);
+  const o={videoId:id,startSeconds:a};if(b)o.endSeconds=b;
+  endT=b;player.loadVideoById(o);playing=true;
+}
+
+function center(el){const c=$("lyr");c.scrollTo({top:el.offsetTop-c.clientHeight/2+el.clientHeight/2,behavior:"smooth"})}
+function renderLyr(){
+  const el=$("lyr");el.innerHTML="";
+  el.classList.toggle("sync",!!sync);
+  el.classList.toggle("static",!sync&&!lines.some(l=>l.t!=null));
+  lines.forEach((l,k)=>{const d=document.createElement("div");d.className=l.x?"ln":"gap";d.textContent=l.x;
+    if(sync&&k===sync.n)d.classList.add("nxt");if(sync&&l.t!=null)d.classList.add("done");el.appendChild(d);l.el=d});
+}
+
+setInterval(()=>{
+  if(!player||!playing||sync||!player.getCurrentTime)return;
+  const t=player.getCurrentTime();
+  if(endT&&t>=endT-.2&&player.getPlayerState()===1)player.pauseVideo();
+  let a=-1;lines.forEach((l,k)=>{if(l.t!=null&&l.t<=t)a=k});
+  if(a!==act){act=a;lines.forEach((l,k)=>l.el.classList.toggle("on",k===a));if(a>=0)center(lines[a].el)}
+},250);
+
+function build(L){
+  const s=[{t:"card",txt:1,big:L.name,small:"Druk op spatie om te beginnen"}];
+  const hm=L.honorable.slice(0,MAXH),top=L.songs.slice(0,MAXT);
+  if(L.honorable.length>MAXH)console.warn(`"${L.name}": max. ${MAXH} honorable mentions, de rest wordt genegeerd.`);
+  if(L.songs.length>MAXT)console.warn(`"${L.name}": max. ${MAXT} nummers, de rest wordt genegeerd.`);
+  hm.forEach(x=>{s.push({t:"card",big:"★",small:"Honorable mention"},{t:"song",s:x,tag:"★"})});
+  if(hm.length)s.push({t:"card",txt:1,big:`Top ${top.length}`,small:"Daar gaan we!"});
+  for(let k=top.length-1;k>=0;k--)s.push({t:"card",big:String(k+1)},{t:"song",s:top[k],tag:String(k+1)});
+  s.push({t:"card",txt:1,big:"Dat was ’m!",small:"Bedankt voor het kijken."});
+  return s;
+}
+
+function hint(msg){
+  $("hint").textContent=msg||(sync?"SYNC: Enter = regel stempelen · Backspace = ongedaan · C = kopiëren · Esc = stoppen":
+    "Spatie / → volgende · ← terug · F volledig scherm"+(song?" · S sync-modus":""));
+}
+function show(n){
+  i=Math.max(0,Math.min(slides.length-1,n));const s=slides[i];
+  if(player&&ready&&playing)player.stopVideo();
+  playing=false;song=null;sync=null;
+  $("card").hidden=s.t==="song";$("song").hidden=s.t!=="song";
+  if(s.t==="song"){song=s.s;lines=parse(song.lyrics);act=-2;renderLyr();$("lyr").scrollTop=0;
+    $("tag").textContent=s.tag;$("ttl").textContent=song.title;$("art").textContent=song.artist;load()}
+  else{$("card").classList.toggle("txt",!!s.txt);$("big").textContent=s.big;$("small").textContent=s.small||""}
+  hint();
+}
+const next=()=>show(i+1),prev=()=>show(i-1);
+
+const nb=f=>{let k=f;while(k<lines.length&&!lines[k].x)k++;return k};
+function startSync(){lines.forEach(l=>l.t=null);sync={n:nb(0)};renderLyr();$("lyr").scrollTop=0;load();hint()}
+function endSync(){sync=null;act=-2;renderLyr();load();hint()}
+function stamp(){if(sync.n>=lines.length)return;lines[sync.n].t=player.getCurrentTime();sync.n=nb(sync.n+1);renderLyr();if(lines[sync.n])center(lines[sync.n].el)}
+function undo(){let k=sync.n-1;while(k>=0&&!(lines[k].x&&lines[k].t!=null))k--;if(k>=0){lines[k].t=null;sync.n=k;renderLyr();center(lines[k].el)}}
+function copy(){
+  const txt=lines.map(l=>l.x?(l.t!=null?`[${fmt(l.t)}] `:"")+l.x:"").join("\n");
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>hint("Gekopieerd! Plak dit als lyrics van dit nummer."),()=>prompt("Kopieer deze lyrics:",txt));
+}
+
+document.addEventListener("keydown",e=>{
+  if(!slides.length||$("stage").hidden)return;const k=e.key;
+  if(sync){if(k==="Enter")stamp();else if(k==="Backspace")undo();else if(k==="Escape")endSync();else if(k.toLowerCase()==="c")copy();else return;e.preventDefault();return}
+  if(k===" "||k==="ArrowRight"||k==="PageDown")next();
+  else if(k==="ArrowLeft"||k==="PageUp")prev();
+  else if(k.toLowerCase()==="f")document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+  else if(k.toLowerCase()==="s"&&song)startSync();
+  else return;e.preventDefault();
+});
+$("card").onclick=next;$("bnext").onclick=next;$("bprev").onclick=prev;
+$("bmenu").onclick=()=>{if(player&&ready)player.stopVideo();playing=false;song=null;sync=null;$("stage").hidden=true;$("menu").hidden=false};
+$("lists").innerHTML="";
+LISTS.forEach(L=>{const b=document.createElement("button");b.innerHTML=`${L.name} <small>(${Math.min(L.songs.length,MAXT)} + ${Math.min(L.honorable.length,MAXH)})</small>`;
+  b.onclick=()=>{slides=build(L);$("menu").hidden=true;$("stage").hidden=false;show(0)};$("lists").appendChild(b)});
+</script>
+</body>
+</html>
