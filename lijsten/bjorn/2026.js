@@ -43,7 +43,7 @@ export default {
       },
       {
         title: "Bad Moons", artist: "American Football",
-        youtube: "https://youtu.be/iQYXy_czQVg", start: "4:00", offset: -0.5,
+        youtube: "https://youtu.be/iQYXy_czQVg", start: "4:00", offset: -1.1,
         lyrics: `[00:48.07] Surprise!
 [00:51.53] I'm just two little boys in a trench coat with plastic knives
 [00:58.77] I'm scared and I don't want to grow up
@@ -79,7 +79,7 @@ export default {
       },
       {
         title: "LOSE YOUR SELF", artist: "Enter Shikari", album: "LOSE YOUR SELF",
-        youtube: "https://youtu.be/DTZlychMp4I?si=PnHoBB0XThBhndel", start: "11:57", offset: 720
+        youtube: "https://youtu.be/DTZlychMp4I?si=PnHoBB0XThBhndel", start: "11:57", offset: 733
       },
       {
         title: "Machine", artist: "Architects",
@@ -87,7 +87,7 @@ export default {
       },
       {
         title: "Highs and Lows", artist: "Citizen",
-        youtube: "https://youtu.be/j8APlgvLV6o", start: "0:00",
+        youtube: "https://youtu.be/j8APlgvLV6o", start: "2:12",
         lyrics: `[00:08.59] Fears grow old with the heart
 [00:13.92] In the soul, you let it go
 [00:18.03] You can't have your left foot tripping up
@@ -132,46 +132,46 @@ export default {
       {
         title: "Cemetery Dogs", artist: "Commoner", album: "Former Self", 
         youtube: "https://youtu.be/L_ZpM1UY2ek?si=noOedA0L9pJIU2I1", start: "0:00",
-        lyrics: `I've been taking my time
-Pleading, hoping I might
-Turn away, turn away
-Far from your sight
-Descending lows
-Too much to hold
-Corner me
-Will I sink too deep?
-Wash away
-All I can
-To feel some change
-Chasing the highs that you waste
-Addicted to old memories
-So you wanna live that way
-How could you wanna live that way?
-Chasing the highs that you waste
-Addicted to old memories
-I'm sorry to be in your way
-Slip up now, on your way down
-If I stuck around
-Would you still hold regret?
-Drag me down again
-And when we pay our debts
-The balance won't reflect
-I'll still be less
-My comfort, you're not the same old friend
-I knew when
-We were young
-Chasing the highs that you waste
-Addicted to old memories
-So you wanna live that way
-How could you wanna live that way?
-Chasing the highs that you waste
-Addicted to old memories
-I'm sorry to be in your way
-Slip up now, on your way down`
+        lyrics: `[0:12.5] I've been taking my time
+[0:16.3] Pleading, hoping I might
+[0:19.0] Turn away, turn away
+[0:22.1] Far from your sight
+[0:25.5] Descending lows
+[0:28.1] Too much to hold
+[0:31.1] Corner me
+[0:33.5] Will I sink too deep?
+[0:39.0] Wash away
+[0:42.1] All I can
+[0:46.2] To feel some change
+[0:49.7] Chasing the highs that you waste
+[0:54.3] Addicted to old memories
+[0:56.6] So you wanna live that way
+[0:59.7] How could you wanna live that way?
+[1:02.8] Chasing the highs that you waste
+[1:05.9] Addicted to old memories
+[1:09.0] I'm sorry to be in your way
+[1:11.7] Slip up now, on your way down
+[1:14.5] If I stuck around
+[1:22.1] Would you still hold regret?
+[1:25.0] Drag me down again
+[1:32.6] And when we pay our debts
+[1:34.4] The balance won't reflect
+[1:37.6] I'll still be less
+[1:52.7] My comfort, you're not the same old friend
+[1:59.3] I knew when
+[2:02.1] We were young
+[2:07.1] Chasing the highs that you waste
+[2:10.2] Addicted to old memories
+[2:14.0] So you wanna live that way
+[2:17.1] How could you wanna live that way?
+[2:20.3] Chasing the highs that you waste
+[2:23.3] Addicted to old memories
+[2:26.4] I'm sorry to be in your way
+[2:31.7] Slip up now, on your way down`
       },
       {
-        title: "Good American", artist: "Spanish Love Songs", album: "Future Nausea",
-        youtube: "https://youtu.be/1qgBzCv-fY8?si=J2rGxHSMTqIkDw7m", start: "0:00"
+        title: "Good American", artist: "Spanish Love Songs", album: "Future Nausea", offset: 6.8,
+        youtube: "https://youtu.be/1qgBzCv-fY8?si=J2rGxHSMTqIkDw7m", start: "2:53"
       },
       {
         title: "Bobby", artist: "Phoebe Bridgers", album: "Lost Weekend",
@@ -216,73 +216,73 @@ Slip up now, on your way down`
       {
         title: "Masquerade", artist: "The Clockworks", 
         youtube: "https://youtu.be/_ELse6z7D-s?si=-9sLt8F3ta7s37Aj", start: "0:00",
-        lyrics: `Effervescent fizzing up the glass
-You're not the first one or the last
-To give a grimace or a gasp when it bubbles over
-You want a thrill without the chase
-Without the tear streaks down the face
-Without the fear that here's the place
-I blow my composure
-The masquerade's the only place that I
-Can be me, myself, and I
-Appreciate all your concern in this trying time but
-I spy a ghost of Christmas past
-Discerning not despite the mask
-Infix convictions with a smile in your cyan eyes and
-The walls creeping are creeping closer
-Every room is an enclosure
-When it's over
-Let me know it's over
-The walls are creeping closer
-Every room is an enclosure
-When it's over
-Let me know it's over
-Double-jointed fingers pointing both
-Ways as the kingdom unimposed
-Takes a position where on most days
-There's not much to do but
-In all his wisdom he's attached
-Both a carrot and a catch
-For every door that's left unlatched
-But is locked behind you
-Telling gags and cracking jokes
-And raising up a glass to toast
-That despite the taps have shut 
-Of course stocks are flying in
-Let's get together, have a ball
-And just forget about it all
-Please remember there's an NDA if you could sign up
-The walls are creeping closer
-Every room is an enclosure
-When it's over
-Let me know it's over
-The walls are creeping closer
-Every room is an enclosure
-When it's over
-Let me know it's over
-When it's over
-When it's over
-When it's over
-It's too late
-It's too late
-It's too late
-It's too late
-It's too late
-It's too late
-It's too late
-It's too late
-It's too late`
+        lyrics: `[0:01.7] Effervescent fizzing up the glass
+[0:05.3] You're not the first one or the last
+[0:07.8] To give a grimace or a gasp when it bubbles over
+[0:12.9] You want a thrill without the chase
+[0:15.5] Without the tear streaks down the face
+[0:18.0] Without the fear that here's the place
+[0:20.5] I blow my composure
+[0:27.8] The masquerade's the only place that I
+[0:30.5] Can be me, myself, and I
+[0:33.1] Appreciate all your concern in this trying time but
+[0:38.2] I spy a ghost of Christmas past
+[0:40.7] Discerning not despite the mask
+[0:43.3] Infix convictions with a smile in your cyan eyes and
+[0:52.5] The walls creeping are creeping closer
+[0:54.9] Every room is an enclosure
+[0:57.4] When it's over
+[0:59.3] Let me know it's over
+[1:03.0] The walls are creeping closer
+[1:05.0] Every room is an enclosure
+[1:07.5] When it's over
+[1:09.5] Let me know it's over
+[1:13.5] Double-jointed fingers pointing both
+[1:16.9] Ways as the kingdom unimposed
+[1:18.6] Takes a position where on most days
+[1:21.1] There's not much to do but
+[1:23.7] In all his wisdom he's attached
+[1:26.5] Both a carrot and a catch
+[1:28.7] For every door that's left unlatched
+[1:31.4] But is locked behind you
+[1:34.4] Telling gags and cracking jokes
+[1:36.6] And raising up a glass to toast
+[1:38.9] That despite the taps have shut
+[1:41.3] Of course stocks are flying in
+[1:44.4] Let's get together, have a ball
+[1:46.4] And just forget about it all
+[1:49.2] Please remember there's an NDA if you could sign up
+[1:58.7] The walls are creeping closer
+[2:00.4] Every room is an enclosure
+[2:03.1] When it's over
+[2:05.0] Let me know it's over
+[2:06.9] The walls are creeping closer
+[2:10.7] Every room is an enclosure
+[2:13.2] When it's over
+[2:15.1] Let me know it's over
+[2:23.5] When it's over
+[2:28.3] When it's over
+[2:35.5] When it's over
+[3:22.7] It's too late
+[3:24.9] It's too late
+[3:27.5] It's too late
+[3:32.8] It's too late
+[3:34.9] It's too late
+[3:37.5] It's too late
+[3:42.9] It's too late
+[3:45.2] It's too late
+[3:47.7] It's too late`
       },
       {
         title: "Great Destroyer", artist: "Racing Mount Pleasant", 
         youtube: "https://youtu.be/894KA2GLy38?si=2UagG7K8iqlwZr5-", start: "1:25"
       },
       {
-        title: "human props", artist: "Static Dress", album: "Injury Episode",
+        title: "human props", artist: "Static Dress", album: "Injury Episode", offset: 7.0,
         youtube: "https://youtu.be/McVLJszrIz4?si=ygBnOXUC82EDRSBA", start: "3:08"
       },
       {
-        title: "I Only Let You Down Now", artist: "Ben Quad", 
+        title: "I Only Let You Down Now", artist: "Ben Quad", cover: "covers/i_only_let_you_down_now.jpg", offset: 6.0,
         youtube: "https://youtu.be/IBoyjRwyo8k?si=4yMuqyYa_07o-QUN", start: "2:10"
       },
       {
@@ -298,30 +298,30 @@ It's too late`
         youtube: "https://youtu.be/TXbCvjInuvo?si=xf2y5QYItz9JvFgL", start: "2:26"
       },
       {
-        title: "lamb (feat. Kellin Quinn)", artist: "Julia Wolf, Kellin Quinn",
+        title: "lamb (feat. Kellin Quinn)", artist: "Julia Wolf, Kellin Quinn", cover: "covers/lamb.jpg",
         youtube: "https://youtu.be/S6XpZqs6WY4?si=_hvaj42IczayO97P", start: "1:40"
       }
     ],
     honorable: [
       {
-        title: "Kyoto Snow", artist: "Holding Absence", album: "Modern Life is Lonely", cover: "covers/modern_life_is_lonely.jpg",
-        youtube: "https://youtu.be/c-vZmWf4XEM?si=HELurZvY3g3nQROp", start: "3:02"
+        title: "Lightyears", artist: "Enter Shikari", 
+        youtube: "https://youtu.be/rPS99OW_4Tg?si=0fszQwYV5GOZRnbw", start: "2:14"
+      },
+      {
+        title: "White Noise", artist: "Against The Current", album: "Till Death & Back", cover: "covers/till_death_and_back.jpg",
+        youtube: "https://youtu.be/ckW4k5nSMj4?si=HqEnfIWtU841pZZb", start: "1:58"
+      },
+      {
+        title: "True Believers (Feat. Sam Carter)", artist: "DON BROCO, Sam Carter", album: "Nightmare Tripping", cover: "covers/nightmare_tripping.jpg",
+        youtube: "https://youtu.be/PoB1Y-i-ORQ?si=mvQesyjqTJ5XwuJ3", start: "1:43"
       },
       {
         title: "Diamond Morning", artist: "Karmanjakah", album: "Diamond Morning", 
         youtube: "https://youtu.be/rUuB7UR3-jQ?si=TlPcfVqT9e2F4rtV", start: "3:04"
       },
       {
-        title: "True Believers (Feat. Sam Carter)", artist: "DON BROCO, Sam Carter", album: "Nightmare Tripping",
-        youtube: "https://youtu.be/PoB1Y-i-ORQ?si=mvQesyjqTJ5XwuJ3", start: "1:43"
+        title: "Kyoto Snow", artist: "Holding Absence", album: "Modern Life is Lonely", cover: "covers/modern_life_is_lonely.jpg",
+        youtube: "https://youtu.be/c-vZmWf4XEM?si=HELurZvY3g3nQROp", start: "3:28"
       },
-      {
-        title: "White Noise", artist: "Against The Current", album: "Till Death & Back",
-        youtube: "https://youtu.be/ckW4k5nSMj4?si=HqEnfIWtU841pZZb", start: "1:58"
-      },
-      {
-        title: "Lightyears", artist: "Enter Shikari", 
-        youtube: "https://youtu.be/rPS99OW_4Tg?si=0fszQwYV5GOZRnbw", start: "2:14"
-      }
     ],
 };
