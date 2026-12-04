@@ -108,7 +108,23 @@ export default {
 [2:43.3] And I can't break those habits from so long ago
 [2:51.1] Don't know what to say
 [2:54.1] I'll keep my eyes wide open`
+      },
+      {
+        title: "Live by the Sword", artist: "Movements", album: "Happier Now",
+        youtube: "https://youtu.be/KvCv4hQvJ1w?si=sTyUvlJMt6mXcYKt", start: "2:19"
+      },
+      {
+        title: "Marianne", artist: "Fontaines D.C.", album: "Dopamine Chamber",
+        youtube: "https://youtu.be/lWNxWy012Ro?si=qrsUFRAyeW7kqErf", start: "2:02"
+      },
+      {
+        title: "Nightmare Tripping", artist: "DON BROCO, Nickelback", album: "Nightmare Tripping",
+        youtube: "https://youtu.be/jcrNNpMkBQ4?si=SjoT2oPPOYwbENAW", start: "0:00"
+      },
+      {
+        
       }
+
     ],
     honorable: [
       {
