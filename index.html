@@ -41,7 +41,7 @@ button:hover{border-color:var(--accent)}
 #lab::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--bg)}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#disc{animation:none}}
-#ttl{font:600 clamp(1.1rem,3.2dvh,2rem) var(--serif)}#art{color:var(--muted);font-size:clamp(.85rem,2.2dvh,1.3rem);letter-spacing:.04em}
+#meta{min-width:0}#ttl{font:600 clamp(1.25rem,3.8dvh,2.2rem)/1.1 var(--serif)}#art{margin-top:.3em;color:#cfcfcf;font-size:clamp(.95rem,2.4dvh,1.4rem);letter-spacing:.06em}
 #lyr{order:3;position:relative;flex:1;min-height:0;width:min(100%,900px);overflow-y:auto;padding:12dvh 0;scrollbar-width:none;text-align:center;font:400 clamp(20px,3.4dvh,40px)/1.4 var(--serif);-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
 #lyr.static{padding:.5em 0;scrollbar-width:thin;-webkit-mask-image:none;mask-image:none}
 .ln{opacity:.3;transition:opacity .3s,transform .3s;transform-origin:center}
@@ -57,7 +57,8 @@ body.fs #bar{opacity:0}body.fs #bar:hover{opacity:1}
 #side{order:0;flex-direction:column;align-items:flex-start;gap:2.6dvh;width:auto}
 #aw{width:calc(var(--a)*1.45)}#disc{display:block}
 #main{display:flex;flex-direction:column;align-items:center;gap:1.4dvh;height:100%;min-height:0}
-#vw{order:0;width:min(100%,calc(52dvh*16/9))}#lyr{order:0;width:100%}}
+#vw{order:0;width:min(100%,calc(52dvh*16/9))}#lyr{order:0;width:100%}
+#ttl{font-size:clamp(1.8rem,5.2dvh,3.4rem);line-height:1.05}#art{font-size:clamp(1.05rem,2.8dvh,1.7rem);margin-top:.5em}}
 @media (max-width:700px){#hint,#offw{display:none!important}}
 @media (pointer:coarse){#hint{display:none}#bar,body.fs #bar{opacity:1}#bar button{padding:12px 18px}}
 @media (max-height:500px) and (orientation:landscape){
@@ -109,16 +110,17 @@ window.onYouTubeIframeAPIReady=()=>{
       if(rd[0]&&rd[1]&&!song)preload()},
     onStateChange:e=>{if(pre&&n===pre.n&&n!==pi&&e.data===1)players[n].pauseVideo()},
     onError:e=>{if(n===pi)$("err").innerHTML=`Deze video kan hier niet worden afgespeeld (code ${e.data}). <a href="https://youtu.be/${ytId(song&&song.youtube)}" target="_blank" rel="noopener">Open op YouTube</a>`;else if(pre&&pre.n===n)pre=null}}});
-  players[0]=mk("yt",0);players[1]=mk("yt2",1);player=players[0];
+  players[0]=mk("yt",0);if(!MOBILE)players[1]=mk("yt2",1);player=players[0];
 };
-const sc=document.createElement("script");sc.src="https://www.youtube.com/iframe_api";document.head.appendChild(sc);
+const ytFail=()=>location.protocol==="file:"?"Open deze pagina via https:// of een lokale server, niet direct als bestand.":(window.YT&&YT.Player?"De YouTube-speler start niet. Ververs de pagina of probeer een andere browser.":"YouTube kon niet worden geladen. Staat er een content-blocker, VPN of ‘IP-adres verbergen’ aan? Zet die uit voor deze pagina.");
+const sc=document.createElement("script");sc.src="https://www.youtube.com/iframe_api";sc.onerror=()=>{if(song)$("err").textContent=ytFail()};document.head.appendChild(sc);
 
 function load(){
   $("err").textContent="";
   const id=ytId(song.youtube);
   if(!id){$("err").textContent="Geen video beschikbaar";return}
   if(!ready){$("err").textContent="YouTube laden…";clearTimeout(failTimer);
-    failTimer=setTimeout(()=>{if(!ready)$("err").textContent="YouTube kon niet laden. Open dit bestand in een gewone browser via https:// of een lokale server (niet in een voorbeeldvenster)."},6000);return}
+    failTimer=setTimeout(()=>{if(!ready)$("err").textContent=ytFail()},10000);return}
   const a=sync?0:secs(song.start)||0,b=sync?null:secs(song.end);
   endT=b;playing=true;
   if(!sync&&pre&&pre.key===id+"|"+a+"|"+b){

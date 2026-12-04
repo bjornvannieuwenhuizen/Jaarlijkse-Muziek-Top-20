@@ -2,7 +2,7 @@ export default {
     songs: [
       {
         title: "Whisper Of A Dream", artist: "Holding Absence", album: "Modern Life is Lonely", cover: "covers/modern_life_is_lonely.jpg",
-        youtube: "https://youtu.be/o7QbtEsO3zE", start: "0:30", end: "1:20",
+        youtube: "https://youtu.be/o7QbtEsO3zE", start: "0:30",
         lyrics: `[00:08.06]A shadow in the darkness, a whisper of a dream
 [00:14.69]I know it's far away, but there's a hope 'cause I believe
 [00:21.02]A slowly-fading memory, an underwater scream
@@ -43,7 +43,7 @@ export default {
       },
       {
         title: "Bad Moons", artist: "American Football",
-        youtube: "https://youtu.be/iQYXy_czQVg", start: "0:45", end: "2:00",
+        youtube: "https://youtu.be/iQYXy_czQVg", start: "0:45",
         lyrics: `[00:48.07] Surprise!
 [00:51.53] I'm just two little boys in a trench coat with plastic knives
 [00:58.77] I'm scared and I don't want to grow up
@@ -79,7 +79,7 @@ export default {
       },
       {
         title: "EYES WIDE OPEN", artist: "Good Sleepy", album: "CONSTANT HUMMING",
-        youtube: "https://youtu.be/owTTqXcBk0M?si=pbaXy3PWRXU09aw1", start: "0:00", end: "3:16",
+        youtube: "https://youtu.be/owTTqXcBk0M?si=pbaXy3PWRXU09aw1", start: "0:00",
         lyrics: `[0:24.7] Now and then, again and again
 [0:29.5] Each repetition persuades us
 [0:34.4] And now and then, I still think of you a little
@@ -113,7 +113,7 @@ export default {
     honorable: [
       {
         title: "Highs and Lows", artist: "Citizen",
-        youtube: "https://youtu.be/j8APlgvLV6o", start: "0:00", end: "1:00",
+        youtube: "https://youtu.be/j8APlgvLV6o", start: "0:00",
         lyrics: `[00:08.59] Fears grow old with the heart
 [00:13.92] In the soul, you let it go
 [00:18.03] You can't have your left foot tripping up
