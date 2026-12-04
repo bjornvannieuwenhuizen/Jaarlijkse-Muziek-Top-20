@@ -120,11 +120,7 @@ export default {
       {
         title: "Nightmare Tripping", artist: "DON BROCO, Nickelback", album: "Nightmare Tripping",
         youtube: "https://youtu.be/jcrNNpMkBQ4?si=SjoT2oPPOYwbENAW", start: "0:00"
-      },
-      {
-        
       }
-
     ],
     honorable: [
       {
