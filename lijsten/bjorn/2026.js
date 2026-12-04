@@ -80,36 +80,34 @@ export default {
       {
         title: "EYES WIDE OPEN", artist: "Good Sleepy", album: "CONSTANT HUMMING",
         youtube: "https://youtu.be/owTTqXcBk0M?si=pbaXy3PWRXU09aw1", start: "0:00", end: "3:16",
-        lyrics: `[0:29.2] Now and then, again and again
-[0:34.3] Each repetition persuades us
-[0:37.7] And now and then, I still think of you a little
-[0:40.7] Still have the picture of your luminescent eyes
-[0:46.8] Wide open hanging above my bed, but I never knew
-[0:49.6] And I was falling backwards into you
-[0:56.5] I couldn't break this endless loop, I want it
-[1:01.5] I couldn't let you go
-[1:06.3] I still dare break those heavens from so long ago
-[1:11.1] But I'll let you know
-[1:37.4] I wake up every single night with nobody home
-[1:46.3] I can't let you go
-[1:52.9] I can't break those habits from so long ago
-[2:03.1] Now I think that I might help it
-[2:03.7] Please answer my 67 calls and voicemails that I've left
-[2:04.5] We were supposed to be together, so that's why
-[2:09.0] Then again, again, again
-[2:12.0] Oh, how I'll miss you
-[2:14.1] Is how it ended?
-[2:18.0] But now and then I still think of you a little
-[2:20.4] Still have the picture of your luminescent eyes
-[2:23.7] Wide open hanging above my bed
-[2:26.3] But I never knew
-[2:28.8] And I was falling backwards into you
-[2:31.4] I couldn't break this endless loop
-[2:35.0] I couldn't break up day to day with my mind
-[2:43.2] I can't let you go
-[2:51.0] And I can't break those habits from so long ago
-[2:54.4] Don't know what to say
-[3:04.6] I'll keep my eyes wide open`
+        lyrics: `[0:24.7] Now and then, again and again
+[0:29.5] Each repetition persuades us
+[0:34.4] And now and then, I still think of you a little
+[0:37.8] Still have the picture of your luminescent eyes
+[0:40.8] Wide open hanging above my bed, but I never knew
+[0:46.8] And I was falling backwards into you
+[0:49.4] I couldn't break this endless loop, I want it
+[0:56.6] I couldn't let you go
+[1:01.4] I still dare break those heavens from so long ago
+[1:06.1] But I'll let you know
+[1:11.2] I wake up every single night with nobody home
+[1:38.7] I can't let you go
+[1:45.3] I can't break those habits from so long ago
+[1:52.8] Now I think that I might help it
+[2:04.6] Then again, again, again
+[2:08.9] Oh, how I'll miss you
+[2:11.6] Is how it ended?
+[2:13.9] But now and then I still think of you a little
+[2:17.3] Still have the picture of your luminescent eyes
+[2:20.4] Wide open hanging above my bed
+[2:23.5] But I never knew
+[2:26.3] And I was falling backwards into you
+[2:28.9] I couldn't break this endless loop
+[2:31.5] I couldn't break up day to day with my mind
+[2:36.5] I can't let you go
+[2:43.3] And I can't break those habits from so long ago
+[2:51.1] Don't know what to say
+[2:54.1] I'll keep my eyes wide open`
       }
     ],
     honorable: [
