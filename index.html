@@ -257,8 +257,9 @@ function menuLists(){
     b.onclick=()=>{if($("fsck").checked&&!document.fullscreenElement)fs();slides=build(L);$("menu").hidden=true;$("stage").hidden=false;show(0)};$("lists").appendChild(b)});
 }
 $("lists").innerHTML="<p><small>Laden…</small></p>";
+const BUST=Date.now(); // zorgt dat de lijsten nooit uit de browsercache komen
 Promise.all(PEOPLE.flatMap(p=>YEARS.map(y=>
-  import(`./lijsten/${slug(p)}/${y}.js`).then(m=>LISTS.push({songs:[],honorable:[],...m.default,name:p,year:y}))
+  import(`./lijsten/${slug(p)}/${y}.js?v=${BUST}`).then(m=>LISTS.push({songs:[],honorable:[],...m.default,name:p,year:y}))
   .catch(e=>{if(e&&e.name==="SyntaxError")errs.push(`Fout in lijsten/${slug(p)}/${y}.js: ${e.message}`)})
 ))).then(()=>{LISTS.sort((a,b)=>PEOPLE.indexOf(a.name)-PEOPLE.indexOf(b.name));menuLists()});
 </script>
