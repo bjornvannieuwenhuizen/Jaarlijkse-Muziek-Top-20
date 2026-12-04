@@ -131,7 +131,7 @@ export default {
       },
       {
         title: "Cemetery Dogs", artist: "Commoner", album: "Former Self", 
-        youtube: "https://youtu.be/L_ZpM1UY2ek?si=noOedA0L9pJIU2I1", start: "0:00",
+        youtube: "https://youtu.be/L_ZpM1UY2ek?si=noOedA0L9pJIU2I1", start: "0:12",
         lyrics: `[0:12.5] I've been taking my time
 [0:16.3] Pleading, hoping I might
 [0:19.0] Turn away, turn away
@@ -215,7 +215,7 @@ export default {
       },
       {
         title: "Masquerade", artist: "The Clockworks", 
-        youtube: "https://youtu.be/_ELse6z7D-s?si=-9sLt8F3ta7s37Aj", start: "0:00",
+        youtube: "https://youtu.be/_ELse6z7D-s?si=-9sLt8F3ta7s37Aj", start: "2:07",
         lyrics: `[0:01.7] Effervescent fizzing up the glass
 [0:05.3] You're not the first one or the last
 [0:07.8] To give a grimace or a gasp when it bubbles over
@@ -278,7 +278,7 @@ export default {
         youtube: "https://youtu.be/894KA2GLy38?si=2UagG7K8iqlwZr5-", start: "1:25"
       },
       {
-        title: "human props", artist: "Static Dress", album: "Injury Episode", offset: 7.0,
+        title: "human props", artist: "Static Dress", album: "Injury Episode", offset: 8.0,
         youtube: "https://youtu.be/McVLJszrIz4?si=ygBnOXUC82EDRSBA", start: "3:08"
       },
       {

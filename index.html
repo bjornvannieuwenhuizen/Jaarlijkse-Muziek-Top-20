@@ -201,10 +201,13 @@ function build(L){
   const hm=L.honorable.slice(0,MAXH),top=L.songs.slice(0,MAXT);
   if(L.honorable.length>MAXH)console.warn(`"${L.name}": max. ${MAXH} honorable mentions, de rest wordt genegeerd.`);
   if(L.songs.length>MAXT)console.warn(`"${L.name}": max. ${MAXT} nummers, de rest wordt genegeerd.`);
-  hm.forEach(x=>{s.push({t:"card",txt:1,big:"Honorable mention"},{t:"song",s:x,tag:"★"})});
-  if(hm.length)s.push({t:"card",txt:1,big:`Top ${top.length}`,small:"Daar gaan we!"});
+  if(hm.length){
+    s.push({t:"card",txt:1,big:"Honorable mentions"});
+    hm.forEach(x=>s.push({t:"song",s:x,tag:"★"}));
+    s.push({t:"card",txt:1,big:`Top ${top.length}`});
+  }
   for(let k=top.length-1;k>=0;k--)s.push({t:"card",big:String(k+1)},{t:"song",s:top[k],tag:String(k+1)});
-  s.push({t:"card",txt:1,big:"Dat was ’m!",small:"Bedankt voor het kijken."});
+  s.push({t:"card",txt:1,big:"Dat was ’m!"});
   return s;
 }
 
