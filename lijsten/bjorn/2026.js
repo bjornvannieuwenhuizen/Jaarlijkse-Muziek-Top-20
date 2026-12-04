@@ -77,6 +77,40 @@ export default {
 [04:53.30] I didn't exist in the dark until I found you in the dark
 [05:01.07] `
       },
+      {
+        title: "EYES WIDE OPEN", artist: "Good Sleepy", album: "CONSTANT HUMMING",
+        youtube: "https://youtu.be/owTTqXcBk0M?si=pbaXy3PWRXU09aw1", start: "0:00", end: "3:16",
+        lyrics: `Now and then, again and again
+Each repetition persuades us
+And now and then, I still think of you a little
+Still have the picture of your luminescent eyes
+Wide open hanging above my bed, but I never knew
+And I was falling backwards into you
+I couldn't break this endless loop, I want it
+I couldn't let you go
+I still dare break those heavens from so long ago
+But I'll let you know
+I wake up every single night with nobody home
+I can't let you go
+I can't break those habits from so long ago
+Now I think that I might help it
+Please answer my 67 calls and voicemails that I've left
+We were supposed to be together, so that's why
+Then again, again, again
+Oh, how I'll miss you
+Is how it ended?
+But now and then I still think of you a little
+Still have the picture of your luminescent eyes
+Wide open hanging above my bed
+But I never knew
+And I was falling backwards into you
+I couldn't break this endless loop
+I couldn't break up day to day with my mind
+I can't let you go
+And I can't break those habits from so long ago
+Don't know what to say
+I'll keep my eyes wide open`
+      }
     ],
     honorable: [
       {
