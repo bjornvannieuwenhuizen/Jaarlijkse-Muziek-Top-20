@@ -44,11 +44,11 @@ export default {
   {
     title: "The Entertainment", artist: "The Clockworks",
     youtube: "https://music.youtube.com/playlist?list=OLAK5uy_m_AEl59bc_NqZrztnQshKsrMCltyYxHQc&si=ASWoORUci2os0rWW&drli=1",
-    tracks: [1, 2, 7],
+    tracks: [1, {track: 2, start: "0:50"}, 7],
   },
   {
     title: "Lost Weekend", artist: "Phoebe Bridgers",
-    youtube: "https://music.youtube.com/playlist?list=OLAK5uy_m_AEl59bc_NqZrztnQshKsrMCltyYxHQc&si=ASWoORUci2os0rWW&drli=1",
+    youtube: "https://music.youtube.com/playlist?list=OLAK5uy_lTMCgO8b1kqKePAKZ3k9q-AHarPFVXWJo&si=_8foJjRZ3vBu96Y7&drli=1",
     tracks: [2, {track: 6, start: "2:36"}, {track: 14, start: "2:00"}],
   },
   {
@@ -59,7 +59,7 @@ export default {
   {
     title: "Happier Now", artist: "Movements",
     youtube: "https://music.youtube.com/playlist?list=OLAK5uy_kkRMXDwiTXcovLazi8RDOcpG_DZqodt1w&si=HK7ZDr4J3wd8z01x&drli=1",
-    tracks: [2, 3, {track: 6, start: "6:10"}],
+    tracks: [2, 3, {track: 6, start: "2:40"}],
   },
   {
     title: "Lost on You", artist: "Tigers Jaw",

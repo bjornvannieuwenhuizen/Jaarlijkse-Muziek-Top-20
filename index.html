@@ -223,6 +223,9 @@ function jsonp(url,cb,ms=2500){
   const t=setTimeout(()=>fin(null),ms);window[fn]=fin;el.onerror=()=>fin(null);
   el.src=url+(url.includes("?")?"&":"?")+"callback="+fn;document.head.appendChild(el);
 }
+const fetchT=(u,ms=4000)=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return fetch(u,{signal:c.signal})};
+const setCover=u=>{$("cov").src=u;$("cov").hidden=false;$("lab").style.backgroundImage=`url("${u}")`};
+function thumbCover(A){if(alb===A&&A.vids&&$("cov").hidden)setCover("https://i.ytimg.com/vi/"+A.vids[0]+"/hqdefault.jpg")}
 const fbCache={},mbCache={},trCache={};
 const words=x=>String(x||"").toLowerCase().match(/[a-z0-9]+/g)||[];
 function sim(a,b){
@@ -249,12 +252,12 @@ function mbAlbum(al,cb){
   if(key in mbCache)return cb(mbCache[key]);
   const fin=m=>{mbCache[key]=m;cb(m)};
   const q=encodeURIComponent(`releasegroup:"${al.title}" AND artist:"${al.artist}"`);
-  fetch(`https://musicbrainz.org/ws/2/release-group/?query=${q}&fmt=json&limit=5`).then(r=>r.json()).then(d=>{
+  fetchT(`https://musicbrainz.org/ws/2/release-group/?query=${q}&fmt=json&limit=5`).then(r=>r.json()).then(d=>{
     const gs=(d&&d["release-groups"])||[];
     const g=gs.find(g=>norm(g.title)===norm(al.title))||gs.find(g=>sim(g.title,al.title)>=.5);
     if(!g)return fin(null);
     const m={cover:`https://coverartarchive.org/release-group/${g.id}/front-500`,names:null};
-    fetch(`https://musicbrainz.org/ws/2/release?release-group=${g.id}&inc=recordings&fmt=json&limit=1`).then(r=>r.json()).then(d2=>{
+    fetchT(`https://musicbrainz.org/ws/2/release?release-group=${g.id}&inc=recordings&fmt=json&limit=1`).then(r=>r.json()).then(d2=>{
       const rel=((d2&&d2.releases)||[])[0];
       const t=rel?(rel.media||[]).flatMap(md=>(md.tracks||[]).map(x=>x.title)):[];
       m.names=t.length?t:null;fin(m)}).catch(()=>fin(m))
@@ -284,7 +287,7 @@ function ytTitle(id,cb){
   if(id in ttCache)return cb(ttCache[id]);
   const fin=t=>{ttCache[id]=t;cb(t)};
   const u=encodeURIComponent("https://www.youtube.com/watch?v="+id);
-  fetch(`https://www.youtube.com/oembed?url=${u}&format=json`).then(r=>r.json()).then(d=>fin((d&&d.title)||null))
+  fetchT(`https://www.youtube.com/oembed?url=${u}&format=json`).then(r=>r.json()).then(d=>fin((d&&d.title)||null))
     .catch(()=>jsonp(`https://noembed.com/embed?url=${u}`,d=>fin((d&&d.title)||null),4000));
 }
 const cleanT=(t,a)=>String(t).replace(/\s*[(\[]\s*(official|lyric|audio|video|visuali[sz]er|music video)[^)\]]*[)\]]/ig,"").replace(new RegExp("^"+String(a).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\s*[-–:]\\s*","i"),"").trim()||String(t);
@@ -384,7 +387,7 @@ setInterval(()=>{
     const pl=player.getPlaylist&&player.getPlaylist(),vd=player.getVideoData&&player.getVideoData();
     /* alleen een verse lijst: de video die nu speelt moet de eerste van deze lijst zijn */
     if(player.getPlayerState()===1&&Date.now()-alb.t0>600&&pl&&pl.length&&vd&&vd.video_id===pl[0]&&player.getPlaylistIndex()===0){
-      alb.wait=false;alb.vids=pl;alb.a._vids=pl;alb.a._n=pl.length;fetchTitles(alb);alb.a.clips=autoTracks(pl.length).map(n=>({track:n}));renderTracks();playClip(0)}
+      alb.wait=false;alb.vids=pl;alb.a._vids=pl;alb.a._n=pl.length;fetchTitles(alb);thumbCover(alb);alb.a.clips=autoTracks(pl.length).map(n=>({track:n}));renderTracks();playClip(0)}
     return}
   const t=player.getCurrentTime();
   if(!alb&&endT&&t>=endT-.2&&player.getPlayerState()===1&&Date.now()-adv>1500)player.pauseVideo();
@@ -407,7 +410,7 @@ setInterval(()=>{
   if(st===1&&!playT&&now-adv>300)playT=now;
   if(alb.a._list&&!alb.vids&&playT&&now-playT>500&&song&&song.list){
     const pl=player.getPlaylist&&player.getPlaylist(),vd=player.getVideoData&&player.getVideoData();
-    if(pl&&pl.length&&vd&&pl[song.index]===vd.video_id&&player.getPlaylistIndex()===song.index){alb.vids=pl;alb.a._vids=pl;fetchTitles(alb);if(alb.shown)renderTracks()}
+    if(pl&&pl.length&&vd&&pl[song.index]===vd.video_id&&player.getPlaylistIndex()===song.index){alb.vids=pl;alb.a._vids=pl;fetchTitles(alb);thumbCover(alb);if(alb.shown)renderTracks()}
   }
   let v=playT?Math.min(1,(now-playT)/1000/FADEIN):0;
   const drift=playT&&now-playT>800&&song&&song.list&&player.getPlaylistIndex&&player.getPlaylistIndex()!==song.index;
@@ -470,15 +473,25 @@ function show(n){
     $("tag").textContent="N° "+String(s.tag).padStart(2,"0");$("tag").hidden=s.tag==="★";
     $("ttl").textContent=sg.title;$("art").textContent=sg.artist;
     $("cov").hidden=true;$("lab").style.backgroundImage="none";
-    cover(sg,u=>{if(slides[i]===s&&u){$("cov").src=u;$("cov").hidden=false;$("lab").style.backgroundImage=`url("${u}")`}});
+    if(s.t==="song")cover(sg,u=>{if(slides[i]===s&&u)setCover(u)});
     if(s.t==="song"){song=sg;setLyr(sg);$("lyr").scrollTop=0;load()}
     else{
-      lines=[];$("lyr").innerHTML="";const A=alb={a:sg,c:0,upd:-1,t0:Date.now(),go:null,goT:0,vids:sg._vids||null,yt:sg._yt=sg._yt||[]};
-      if(A.vids)fetchTitles(A);
-      tracksOf(sg,names=>{if(alb===A){A.names=names||[];A.nm=true;if(A.shown)renderTracks()}});
-      if(!sg.clips.length&&sg._n)sg.clips=autoTracks(sg._n).map(n=>({track:n}));
-      if(sg.clips.length){renderTracks();playClip(0)}
-      else{$("tracks").textContent="Nummers laden…";alb.wait=true;discover()}
+      lines=[];$("lyr").innerHTML="";$("tracks").innerHTML="";
+      const A=alb={a:sg,c:0,upd:-1,t0:Date.now(),go:null,goT:0,vids:sg._vids||null,yt:sg._yt=sg._yt||[]};
+      const gate=(fn,ms)=>new Promise(res=>{let d=0;const f=v=>{if(!d){d=1;res(v)}};setTimeout(()=>f(null),ms);fn(f)});
+      (async()=>{
+        /* volgorde: 1 titel en artiest (staan er al) -> 2 hoes -> 3 tracklijst -> 4 fragmenten; elke stap met een maximale wachttijd */
+        await gate(f=>cover(sg,u=>{if(!u)return f(null);const im=new Image();im.onload=()=>{if(slides[i]===s)setCover(u);f(u)};im.onerror=()=>f(null);im.src=u}),3500);
+        if(alb!==A)return;
+        A.shown=true;renderTracks();
+        const nm=await gate(f=>tracksOf(sg,f),3000);
+        if(alb!==A)return;
+        A.names=nm||[];A.nm=true;renderTracks();
+        if(A.vids)fetchTitles(A);
+        if(!sg.clips.length&&sg._n)sg.clips=autoTracks(sg._n).map(n=>({track:n}));
+        if(sg.clips.length)playClip(0);
+        else{A.wait=true;discover()}
+      })();
     }
   }
   if(s.t!=="album")preTimer=setTimeout(preload,s.t==="song"?4000:0);
