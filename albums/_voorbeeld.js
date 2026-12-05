@@ -4,30 +4,31 @@
 //
 // albums:    je top 20 albums, nummer 1 EERST (max. 20). De slideshow telt zelf af.
 // honorable: max. 5 honorable mentions; die komen eerst.
-// Velden per album:
-//   title, artist
-//   cover    (optioneel) bestandspad of link; anders zoekt de pagina de hoes via iTunes
-//   youtube  (optioneel) 1 video van het hele album. Wordt gebruikt voor fragmenten
-//            zonder eigen link, zodat je alleen starttijden hoeft op te geven.
-//   clips    de fragmenten die achter elkaar spelen (2 a 3 is genoeg):
-//     title    naam van het nummer (staat naast de hoes)
-//     youtube  (optioneel) eigen link voor dit fragment
-//     start    "1:05" of seconden
-//     end      (optioneel) standaard 20 seconden na start
+//
+// ---- Manier 1 (makkelijkst): YouTube Music-albumlijst ----
+//   youtube  YouTube Music -> zoek het album -> Delen -> plak de link (bevat "list=OLAK5uy_...")
+//   Zonder verdere instellingen speelt de pagina 3 nummers, gespreid over het album,
+//   elk 20 seconden vanaf 0:30 in het nummer. Alle nummers van het album staan in beeld
+//   en het nummer dat speelt licht op.
+//   tracks   (optioneel) kies zelf de nummers: [2, 5, 9]
+//            of met eigen startpunt/einde: [{ track: 2, start: "1:10" }, { track: 5 }, 9]
+//
+// ---- Manier 2: video van het hele album (of losse video's) ----
+//   youtube  link naar de video; clips = de fragmenten:
+//     { title: "Naam", track: 3, start: "4:10", end: "4:35", youtube: "(optioneel eigen link)" }
+//     (track = nummer in de lijst, zodat het goede nummer oplicht)
+//
+// Overig per album (optioneel):
+//   cover      bestandspad of link; anders zoekt de pagina de hoes via iTunes
+//   tracklist  eigen lijst met nummertitels, ["Eerste", "Tweede", ...],
+//              als iTunes het album niet vindt of een andere uitgave pakt
 export default {
   albums: [
     {
       title: "Albumtitel", artist: "Artiest",
-      youtube: "https://youtu.be/XXXXXXXXXXX",
-      clips: [
-        { title: "Eerste nummer", start: "0:30" },
-        { title: "Tweede nummer", start: "4:10", end: "4:35" },
-        { title: "Derde nummer", youtube: "https://youtu.be/YYYYYYYYYYY", start: "0:45" },
-      ],
+      youtube: "https://music.youtube.com/playlist?list=OLAK5uy_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+      tracks: [2, 5, { track: 9, start: "1:10" }],
     },
     // { ...volgend album... },
-  ],
-  honorable: [
-    // { ...honorable mention... },
-  ],
+  ]
 };

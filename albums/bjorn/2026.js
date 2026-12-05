@@ -1,12 +1,9 @@
 export default {
   albums: [
     {
-      title: "Modern Life Is Lonely", artist: "Holding Absence",
-      clips: [
-        { title: "Reanimate", youtube: "https://youtu.be/foAEMgk1NFA?si=ytxF_54Sjmk0zrFY", start: "2:16" },
-        { title: "Modern Life Is Lonely", youtube: "https://youtu.be/lHenvIQEBZs?si=TnTc6T0xbTb6yc28", start: "3:17" },
-        { title: "Kyoto Snow", youtube: "https://youtu.be/MTCaRIZSLlo?si=6-halwPV-zEV0P-w", start: "0:00" },
-      ],
+      title: "LOSE YOUR SELF", artist: "Enter Shikari",
+      youtube: "https://music.youtube.com/playlist?list=OLAK5uy_l7JmZ8qrHvJ_Bc9iSujBr_Nbke9FW2aDk&si=A6enmQsfubgkF7YE&drli=1",
+      tracks: [1, 5, { track: 12, start: "1:10" }],
     },
     // { ...volgend album... },
   ]
