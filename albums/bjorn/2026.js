@@ -3,7 +3,7 @@ export default {
     {
       title: "LOSE YOUR SELF", artist: "Enter Shikari",
       youtube: "https://music.youtube.com/playlist?list=OLAK5uy_l7JmZ8qrHvJ_Bc9iSujBr_Nbke9FW2aDk&si=A6enmQsfubgkF7YE&drli=1",
-      tracks: [1, 5, { track: 12, start: "1:10" }],
+      tracks: [{track: 2, start: "2:43"}, {track: 5, start: "2:25"}, { track: 12, start: "1:50" }],
     },
   {
     title: "Modern Life Is Lonely", artist: "Holding Absence",
@@ -40,6 +40,11 @@ export default {
     title: "Halcyon Blues", artist: "Citizen",
     youtube: "https://music.youtube.com/playlist?list=OLAK5uy_nJ7294oQdj92oa-okOfPtDCC3gC6dQOOA&si=8DtyNGNGVYKFwEkG&drli=1",
     tracks: [1, 2, 3],
+  },
+  {
+    title: "Injury Episode", artist: "Static Dress",
+    youtube: "https://music.youtube.com/playlist?list=OLAK5uy_l8btu9AT52nmrqeiEGWmnDRt_kXKc6SrI&si=p3yVlCphAcpV042K&drli=1",
+    tracks: [{track: 3, start: "0:04"}, {track: 5, start: "0:47"}, {track: 9, start: "1:01"}]
   },
   {
     title: "The Entertainment", artist: "The Clockworks",
@@ -96,10 +101,10 @@ export default {
     youtube: "https://music.youtube.com/playlist?list=OLAK5uy_m59DhfnYVsuczquL42sOF3OP_X2jmBxwU&si=QnX8brdYXFFnrhZP&drli=1",
     tracks: [3, 5, 7],
   },
-  {
-    title: "Sunset Blush", artist: "Sadness",
-    youtube: "https://music.youtube.com/playlist?list=OLAK5uy_mdkEgJ3lsWNiQJOFz_5aHo2heWSvCr1Eo&si=oJkfnNIUaowi_-OU&drli=1",
-    tracks: [{track: 1, start: "2:35"}, {track: 2, start: "1:25"}, {track: 3, start: "4:30"}],
-  }
+  // {
+  //   title: "Sunset Blush", artist: "Sadness",
+  //   youtube: "https://music.youtube.com/playlist?list=OLAK5uy_mdkEgJ3lsWNiQJOFz_5aHo2heWSvCr1Eo&si=oJkfnNIUaowi_-OU&drli=1",
+  //   tracks: [{track: 1, start: "2:35"}, {track: 2, start: "1:25"}, {track: 3, start: "4:30"}],
+  // }
   ]
 };
