@@ -79,7 +79,7 @@ export default {
       },
       {
         title: "LOSE YOUR SELF", artist: "Enter Shikari", album: "LOSE YOUR SELF",
-        youtube: "https://youtu.be/DTZlychMp4I?si=PnHoBB0XThBhndel", start: "11:57", offset: 733
+        youtube: "https://youtu.be/DTZlychMp4I?si=PnHoBB0XThBhndel", start: "12:28", offset: 733
       },
       {
         title: "Machine", artist: "Architects",
@@ -279,7 +279,7 @@ export default {
       },
       {
         title: "human props", artist: "Static Dress", album: "Injury Episode", offset: 8.0,
-        youtube: "https://youtu.be/McVLJszrIz4?si=ygBnOXUC82EDRSBA", start: "3:08"
+        youtube: "https://youtu.be/McVLJszrIz4?si=ygBnOXUC82EDRSBA", start: "2:50"
       },
       {
         title: "I Only Let You Down Now", artist: "Ben Quad", cover: "covers/i_only_let_you_down_now.jpg", offset: 6.0,
