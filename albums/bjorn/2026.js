@@ -16,8 +16,9 @@ export default {
     tracks: [1, 7, 8],
   },
   {
-    title: "American Football (LP4)", artist: "American Football",
+    title: "American Football (LP4)", artist: "American Football", cover: "covers/american_football_lp4.jpg",
     youtube: "https://music.youtube.com/playlist?list=OLAK5uy_km0a_bP7c_Qx9WUCV4isha5dHPCAqsUXQ&si=c9LM1ZN3teDw13KG&drli=1",
+    tracklist: ["Man Overboard", "No Feeling", "Blood On My Blood", "Bad Moons", "The One with the Piano", "Patron Saint of Pale", "Wake Her Up", "Desdemona", "Lullabye", "No Soul to Save"],
     tracks: [2, 3, 7],
   },
   {
