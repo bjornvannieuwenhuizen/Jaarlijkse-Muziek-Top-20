@@ -210,6 +210,10 @@ export default {
 [2:54.1] I'll keep my eyes wide open`
       },
       {
+        title: "Dove", artist: "Karmanjakah", album: "Diamond Morning",
+        youtube: "https://youtu.be/6j-XJuRRY78?si=uFvVWphQP0uFxpoM", start: "1:55"
+      },
+      {
         title: "Live by the Sword", artist: "Movements", album: "Happier Now", cover: "covers/happier_now.jpg",
         youtube: "https://youtu.be/KvCv4hQvJ1w?si=sTyUvlJMt6mXcYKt", start: "2:19"
       },
@@ -297,10 +301,6 @@ export default {
         title: "Gravity", artist: "Hikes", album: "Winnower",
         youtube: "https://youtu.be/TXbCvjInuvo?si=xf2y5QYItz9JvFgL", start: "2:26"
       },
-      {
-        title: "lamb (feat. Kellin Quinn)", artist: "Julia Wolf, Kellin Quinn", cover: "covers/lamb.jpg",
-        youtube: "https://youtu.be/S6XpZqs6WY4?si=_hvaj42IczayO97P", start: "1:40"
-      }
     ],
     honorable: [
       {
@@ -316,9 +316,13 @@ export default {
         youtube: "https://youtu.be/PoB1Y-i-ORQ?si=mvQesyjqTJ5XwuJ3", start: "1:43"
       },
       {
-        title: "Diamond Morning", artist: "Karmanjakah", album: "Diamond Morning", 
-        youtube: "https://youtu.be/rUuB7UR3-jQ?si=TlPcfVqT9e2F4rtV", start: "3:04"
+        title: "lamb (feat. Kellin Quinn)", artist: "Julia Wolf, Kellin Quinn", cover: "covers/lamb.jpg",
+        youtube: "https://youtu.be/S6XpZqs6WY4?si=_hvaj42IczayO97P", start: "1:40"
       },
+      // {
+      //   title: "Diamond Morning", artist: "Karmanjakah", album: "Diamond Morning", 
+      //   youtube: "https://youtu.be/rUuB7UR3-jQ?si=TlPcfVqT9e2F4rtV", start: "3:04"
+      // },
       {
         title: "Kyoto Snow", artist: "Holding Absence", album: "Modern Life is Lonely", cover: "covers/modern_life_is_lonely.jpg",
         youtube: "https://youtu.be/c-vZmWf4XEM?si=HELurZvY3g3nQROp", start: "3:28"
