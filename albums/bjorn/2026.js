@@ -24,7 +24,7 @@ export default {
   {
     title: "Former Self", artist: "Commoner",
     youtube: "https://music.youtube.com/playlist?list=OLAK5uy_ngJ4G7Y8wkQBNESlC206usZj7thqGMRuE&si=AvnFhw9_ZNOwNh-w&drli=1",
-    tracks: [2, 3, 6],
+    tracks: [{track: 2, start: "0:00"}, {track: 3, start: "0:50"}, {track: 6, start: "1:10"}],
   },
   {
     title: "CONSTANT HUMMING", artist: "Good Sleepy",
@@ -44,7 +44,7 @@ export default {
   {
     title: "Injury Episode", artist: "Static Dress",
     youtube: "https://music.youtube.com/playlist?list=OLAK5uy_l8btu9AT52nmrqeiEGWmnDRt_kXKc6SrI&si=p3yVlCphAcpV042K&drli=1",
-    tracks: [{track: 3, start: "0:04"}, {track: 5, start: "0:47"}, {track: 9, start: "1:01"}]
+    tracks: [{track: 3, start: "0:04"}, {track: 5, start: "0:47"}, {track: 7, start: "1:01"}]
   },
   {
     title: "The Entertainment", artist: "The Clockworks",
