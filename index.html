@@ -146,19 +146,26 @@ const parse=txt=>String(txt||"").split("\n").map(r=>{const m=r.match(/^\s*\[(\d+
 
 let slides=[],i=0,song=null,lines=[],act=-2,sync=null,player=null,ready=false,playing=false,endT=null,failTimer=null;
 let players=[null,null],rd=[false,false],pi=0,pre=null,preTimer=null;
-let alb=null,adv=0,lastVol=-1,playT=0;const CLIP=20,CLIPSTART=30,FADE=.5,FADEIN=.4;
+let alb=null,adv=0,lastVol=-1,playT=0,needLoad=false,pTok=[0,0];const CLIP=20,CLIPSTART=30,FADE=.5,FADEIN=.4;
 
-window.onYouTubeIframeAPIReady=()=>{
+function mkPlayer(n,list,cb){
+  if(players[n]){try{players[n].destroy()}catch(e){}}
+  rd[n]=false;if(n===pi)ready=false;
+  const id=n?"yt2":"yt";$("w"+n).innerHTML=`<div id="${id}"></div>`;
   const v={rel:0,playsinline:1,modestbranding:1};
   if(/^https?:/.test(location.protocol))v.origin=location.origin;
-  const mk=(div,n)=>new YT.Player(div,{width:"100%",height:"100%",playerVars:v,events:{
-    onReady:()=>{rd[n]=true;
-      if(n===pi){player=players[n];ready=true;clearTimeout(failTimer);if(song)load()}
+  if(list){v.listType="playlist";v.list=list}
+  const p=new YT.Player(id,{width:"100%",height:"100%",playerVars:v,events:{
+    onReady:()=>{p._list=list||null;rd[n]=true;
+      if(n===pi){player=p;ready=true;clearTimeout(failTimer)}
+      if(cb)cb(p);
+      if(n===pi&&needLoad&&song){needLoad=false;load()}
       if(rd[0]&&rd[1]&&!song)preload()},
     onStateChange:e=>{if(pre&&n===pre.n&&n!==pi&&e.data===1)players[n].pauseVideo();if(e.data===0&&n===pi&&alb&&Date.now()-adv>1500&&alb.c<alb.a.clips.length-1)playClip(alb.c+1)},
     onError:e=>{if(n===pi)$("err").innerHTML=`Deze video kan hier niet worden afgespeeld (code ${e.data}). <a href="${song&&song.list?"https://www.youtube.com/playlist?list="+song.list:"https://youtu.be/"+ytId(song&&song.youtube)}" target="_blank" rel="noopener">Open op YouTube</a>`;else if(pre&&pre.n===n)pre=null}}});
-  players[0]=mk("yt",0);if(!MOBILE)players[1]=mk("yt2",1);player=players[0];
-};
+  players[n]=p;if(n===pi)player=p;
+}
+window.onYouTubeIframeAPIReady=()=>{mkPlayer(0,null);if(!MOBILE)mkPlayer(1,null)};
 const ytFail=()=>location.protocol==="file:"?"Open deze pagina via https:// of een lokale server, niet direct als bestand.":(window.YT&&YT.Player?"De YouTube-speler start niet. Ververs de pagina of probeer een andere browser.":"YouTube kon niet worden geladen. Staat er een content-blocker, VPN of ‘IP-adres verbergen’ aan? Zet die uit voor deze pagina.");
 const sc=document.createElement("script");sc.src="https://www.youtube.com/iframe_api";sc.onerror=()=>{if(song)$("err").textContent=ytFail()};document.head.appendChild(sc);
 
@@ -166,30 +173,37 @@ function load(){
   $("err").textContent="";
   const o=sync?{youtube:song.youtube,start:0}:song;
   if(!(o.list||ytId(o.youtube))){$("err").textContent="Geen video beschikbaar";return}
-  if(!ready){$("err").textContent="YouTube laden…";clearTimeout(failTimer);
+  if(!ready){needLoad=true;$("err").textContent="YouTube laden…";clearTimeout(failTimer);
     failTimer=setTimeout(()=>{if(!ready)$("err").textContent=ytFail()},10000);return}
   endT=sync?null:secs(song.end);playing=true;
-  if(!sync&&pre&&pre.key===clipKey(o)){
+  if(!sync&&pre&&rd[pre.n]&&pre.key===clipKey(o)){
     const prev=player;pi=pre.n;pre=null;player=players[pi];vis();
     try{prev.pauseVideo()}catch(e){}
     player.setVolume(alb?0:100);lastVol=-1;playT=0;
     player.unMute();player.seekTo(secs(o.start)||0,true);player.playVideo();return;
   }
-  player.setVolume(alb?0:100);lastVol=-1;playT=0;
-  player.unMute();clipLoad(player,o);
+  lastVol=-1;playT=0;
+  clipLoad(pi,o,p=>{p.setVolume(alb?0:100);p.unMute()});
 }
 
 function vis(){$("w0").style.visibility=pi===0?"visible":"hidden";$("w1").style.visibility=pi===1?"visible":"hidden"}
 const clipKey=o=>(o.list?o.list+"#"+o.index:ytId(o.youtube))+"|"+(secs(o.start)||0)+"|"+secs(o.end);
-function clipLoad(p,o){
-  const a=secs(o.start)||0,b=secs(o.end);
-  if(o.list)p.loadPlaylist({listType:"playlist",list:o.list,index:o.index,startSeconds:a});
-  else{const q={videoId:ytId(o.youtube),startSeconds:a};if(b)q.endSeconds=b;p.loadVideoById(q)}
+function clipLoad(n,o,after){
+  const t=pTok[n]=(pTok[n]||0)+1;
+  const run=p=>{
+    const a=secs(o.start)||0,b=secs(o.end);
+    if(o.list)p.loadPlaylist({listType:"playlist",list:o.list,index:o.index,startSeconds:a});
+    else{const q={videoId:ytId(o.youtube),startSeconds:a};if(b)q.endSeconds=b;p.loadVideoById(q)}
+    if(after)after(p);
+  };
+  /* andere afspeellijst dan de speler nu heeft: verse speler, zodat er nooit een oude lijst blijft hangen */
+  if(o.list&&players[n]._list!==o.list)mkPlayer(n,o.list,p=>{if(pTok[n]===t)run(p)});
+  else run(players[n]);
 }
 function pre1(o){
   if(MOBILE||!(o.list||ytId(o.youtube))||!rd[0]||!rd[1])return;
   const key=clipKey(o);if(pre&&pre.key===key)return;
-  const n=1-pi;pre={n,key};players[n].mute();clipLoad(players[n],o);
+  const n=1-pi;pre={n,key};clipLoad(n,o,p=>p.mute());
 }
 function clipObj(al,c){
   const cl=al.clips[c]||{},L=al._list,st=secs(cl.start),s0=st==null?(L?CLIPSTART:0):st,en=secs(cl.end);
@@ -287,7 +301,7 @@ const autoTracks=n=>n<=3?Array.from({length:n},(_,k)=>k+1):[0,1,2].map(k=>Math.m
 function discover(){
   const A=alb;if(!A||!A.wait)return;
   if(!ready){setTimeout(()=>{if(alb===A)discover()},500);return}
-  A.t0=Date.now();player.mute();player.loadPlaylist({listType:"playlist",list:A.a._list,index:0});playing=true;
+  A.t0=Date.now();playing=true;clipLoad(pi,{list:A.a._list,index:0,start:0},p=>p.mute());
 }
 function playClip(c){
   const A=alb;A.c=c;A.go=null;A.goT=0;adv=Date.now();song=clipObj(A.a,c);
@@ -422,7 +436,7 @@ function hint(msg){
 function show(n){
   i=Math.max(0,Math.min(slides.length-1,n));const s=slides[i];
   if(player&&ready&&playing)player.stopVideo();
-  playing=false;song=null;sync=null;alb=null;clearTimeout(preTimer);endT=null;playT=0;lastVol=-1;
+  playing=false;song=null;sync=null;alb=null;clearTimeout(preTimer);endT=null;playT=0;lastVol=-1;needLoad=false;
   $("card").hidden=s.t!=="card";$("song").hidden=s.t==="card";
   $("song").classList.toggle("album",s.t==="album");
   if(s.t==="card"){$("card").classList.toggle("txt",!!s.txt);$("big").textContent=s.big;$("small").textContent=s.small||""}
