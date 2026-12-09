@@ -42,6 +42,14 @@ export default {
 [04:09.82]I know it's far away, but there is peace for me`
       },
       {
+        title: "Machine", artist: "Architects",
+        youtube: "https://youtu.be/z5e-Fud8Nxs?si=ssl-5NTmIkwRfDQf", start: "1:56", offset: 5.0
+      },
+      {
+        title: "LOSE YOUR SELF", artist: "Enter Shikari", album: "LOSE YOUR SELF",
+        youtube: "https://youtu.be/DTZlychMp4I?si=PnHoBB0XThBhndel", start: "12:28", offset: 733
+      },
+      {
         title: "Bad Moons", artist: "American Football",
         youtube: "https://youtu.be/iQYXy_czQVg", start: "4:00", offset: -1.1,
         lyrics: `[00:48.07] Surprise!
@@ -76,14 +84,6 @@ export default {
 [04:49.65] I slit my wrists in the dark
 [04:53.30] I didn't exist in the dark until I found you in the dark
 [05:01.07] `
-      },
-      {
-        title: "LOSE YOUR SELF", artist: "Enter Shikari", album: "LOSE YOUR SELF",
-        youtube: "https://youtu.be/DTZlychMp4I?si=PnHoBB0XThBhndel", start: "12:28", offset: 733
-      },
-      {
-        title: "Machine", artist: "Architects",
-        youtube: "https://youtu.be/z5e-Fud8Nxs?si=ssl-5NTmIkwRfDQf", start: "1:56", offset: 5.0
       },
       {
         title: "Highs and Lows", artist: "Citizen",
@@ -126,10 +126,6 @@ export default {
         youtube: "https://youtu.be/jcrNNpMkBQ4?si=SjoT2oPPOYwbENAW", start: "0:00", offset: 1.5
       },
       {
-        title: "Marianne", artist: "Fontaines D.C.", album: "Dopamine Chamber",
-        youtube: "https://youtu.be/lWNxWy012Ro?si=qrsUFRAyeW7kqErf", start: "2:02", offset: -0.5
-      },
-      {
         title: "Cemetery Dogs", artist: "Commoner", album: "Former Self", 
         youtube: "https://youtu.be/L_ZpM1UY2ek?si=noOedA0L9pJIU2I1", start: "0:12",
         lyrics: `[0:12.5] I've been taking my time
@@ -170,12 +166,8 @@ export default {
 [2:31.7] Slip up now, on your way down`
       },
       {
-        title: "Good American", artist: "Spanish Love Songs", album: "Future Nausea", offset: 6.8,
-        youtube: "https://youtu.be/1qgBzCv-fY8?si=J2rGxHSMTqIkDw7m", start: "2:53"
-      },
-      {
-        title: "Bobby", artist: "Phoebe Bridgers", album: "Lost Weekend",
-        youtube: "https://youtu.be/XlnQKVBQS60?si=lDBjm9XW-RNTjD6v", start: "1:40"
+        title: "Marianne", artist: "Fontaines D.C.", album: "Dopamine Chamber",
+        youtube: "https://youtu.be/lWNxWy012Ro?si=qrsUFRAyeW7kqErf", start: "2:02", offset: -0.5
       },
       {
         title: "EYES WIDE OPEN", artist: "Good Sleepy", album: "CONSTANT HUMMING",
@@ -276,6 +268,14 @@ export default {
 [3:42.9] It's too late
 [3:45.2] It's too late
 [3:47.7] It's too late`
+      },
+      {
+        title: "Bobby", artist: "Phoebe Bridgers", album: "Lost Weekend",
+        youtube: "https://youtu.be/XlnQKVBQS60?si=lDBjm9XW-RNTjD6v", start: "1:40"
+      },
+      {
+        title: "Good American", artist: "Spanish Love Songs", album: "Future Nausea", offset: 6.8,
+        youtube: "https://youtu.be/1qgBzCv-fY8?si=J2rGxHSMTqIkDw7m", start: "2:53"
       },
       {
         title: "Great Destroyer", artist: "Racing Mount Pleasant", 
