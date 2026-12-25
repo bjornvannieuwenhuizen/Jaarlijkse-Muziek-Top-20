@@ -2,11 +2,113 @@ export default {
   songs: [
       {
         title: "BAD TIMES (Long Version)", artist: "Imeal Angel, Cali Bee",
-        youtube: "https://youtu.be/3k4wrog1cxo?si=Zp5Aei7NAx4OWgjh", start: "3:27"
+        youtube: "https://youtu.be/3k4wrog1cxo?si=Zp5Aei7NAx4OWgjh", start: "3:27",
+        lyrics: `[00:35.40]There's a world in the bones
+[00:45.47]There's a world in the bones
+[00:47.13]There's a world in the bones
+[00:51.00]There's a world in the bones
+[00:59.77]Some of them
+[01:04.25]Some of them
+[01:08.22]Man
+[01:11.40]Said
+[01:18.26]As I push in my own
+[01:20.41]Turned your bones into gunshots
+[01:22.67]Tell myself I'm my name
+[01:23.91]I'm best when I bend shots
+[01:25.16]Got in deep bloodshed
+[01:27.08]I've been out in my versions
+[01:28.79]I got a seed in my vessels
+[01:31.37]Nothing's akin in my vessels
+[01:33.00]And I do my, do my, do my
+[01:35.13]Do-do-do-do-do-do-do-do-do-do-do-do-do-do-do
+[01:41.01]My do my
+[01:45.31]I'm not a moving out of vessels
+[01:46.78]And the bones and the bones and bones
+[01:48.90]And the bones and the bones and bones
+[01:51.15]And the bones and the bones and
+[02:03.25]I got to see myself
+[02:06.55]I gotta believe in myself
+[02:09.25]I'm with another self
+[02:10.69]I love this hell
+[02:11.72]I live this hell
+[02:12.62]I'm out
+[02:16.53]There's a world in the bones
+[02:20.99]There's a world in the bones
+[02:25.43]There's a world in the bones
+[02:29.90]There's a world in the bones
+[02:44.32]This is hours in the bones
+[02:49.33]When the nights get too long
+[02:53.28]I've been painting my soul
+[02:58.27]To a man I've been drawn
+[03:02.65]I got a heart, it's a stone
+[03:07.09]And my scars are not gone
+[03:11.03]Ain't got nothing to lose
+[03:15.77]Ain't got nothing to lose
+[03:20.46]It's a body love in pieces
+[03:24.35]A kind of love that don't ask
+[03:28.83]It's a sick, the fire and violence
+[03:32.75]Every time I see your face
+[03:37.24]I wear the world from the dust
+[03:42.10]Where every feeling's cold
+[03:46.66]Every light is a promise
+[03:51.17]Every card is a coin
+[04:13.71]I hear the weight of the shadow
+[04:18.28]Fall in the pain
+[04:22.15]Every touch stones a story
+[04:26.61]Every turn takes the rain
+[04:31.03]I won't be slow and strong
+[04:35.41]I still don't bow
+[04:39.88]And I'm moving along
+[04:44.39]Keeping it straight from now
+[04:48.89]I wear the world from the dust
+[04:53.29]Where every feeling's cold
+[04:56.02]Every light is a promise
+[05:02.03]Every card is a coin
+[05:16.58]I used to play with the bass
+[05:18.75]I used to play with the day
+[05:20.94]I used to fight in my darkness
+[05:22.70]And I fought in the way
+[05:24.80]Now when I turn in the chaos
+[05:27.12]In the darkest in life
+[05:29.28]I let the moments unlock
+[05:31.55]And I feel the light
+[05:33.72]It's a body love in pieces
+[05:37.71]A kind of love that don't ask
+[05:41.62]It is sick, the fire and violence
+[05:46.19]Every time I see your face
+[05:51.17]I wear the world from the dust
+[05:55.45]Where every feeling's cold
+[06:00.04]Every light is a promise
+[06:04.51]Every card is a coin
+[06:14.35]So high
+[06:18.00]This is hours in the bones
+[06:22.78]When the nights get too long
+[06:26.66]I've been painting my soul
+[06:31.68]To a man I've been drawn`
       },
       {
         title: "Gemini Moon", artist: "Of The Wildside",
-        youtube: "https://youtu.be/_G9OphoCnOk?si=XGQWuoxW0JrVCWaG", start: "1:02"
+        youtube: "https://youtu.be/_G9OphoCnOk?si=XGQWuoxW0JrVCWaG", start: "1:02",
+        lyrics: `Under the glow of a Gemini moon
+We stand together reflecting its hue
+Embroider shadows are cast when we move
+Onto the ground that we′ve trodden or due
+And just like the branches and just like the leaves
+Of old ancient maples and tall evergreens
+We'll keep swaying and moving so free
+Forever dancing, dancing like the trees
+Upon a mountain that′s covered in cloud
+We stand together embraced in its shroud
+Rain droplets tumble and quicken in speed
+Onto the ground upon which we all feed
+And just like the branches and just like the leaves
+Of old ancient maples and tall evergreens
+We'll get drenched but we'll keep moving free
+Forever dancing, dancing like the trees
+Under the glow of a Gemini moon
+We stand together reflecting its hue
+Embroider shadows are cast and don′t move
+Printed and permanent like a tattoo`
       },
       {
         title: "Movin' To The Sun", artist: "HUGEL, Ultra Naté",
@@ -34,7 +136,7 @@ export default {
         youtube: "https://youtu.be/ojbhur8ARCU?si=pBEzOiyjYPdDixCU", start: "0:06"
       },
       {
-        title: "Lully, Lulla, Lullay", artist: "Philip Stopford, VOCES8",
+        title: "Lully, Lulla, Lullay", artist: "Philip Stopford, VOCES8", cover: "covers/lully_lulla_lullay.png",
         youtube: "https://youtu.be/Cte1DONjr24?si=fPyc0kQzSC9C8Ijt", start: "2:55"
       },
       {
@@ -60,7 +162,7 @@ export default {
       },
       {
         title: "I Will Overcome. - Live at the Royal Albert Hall", artist: "RAYE",
-        youtube: "https://youtu.be/Iy2FoVeIUXs?si=QuEiFpG9UeYTr8qA", start: "3:03",
+        youtube: "https://youtu.be/Iy2FoVeIUXs?si=QuEiFpG9UeYTr8qA", start: "3:03", offset: 1.5,
         lyrics: `[00:00.27] I'll overcome (she will, she will, she will)
 [00:07.36] I'll overcome (yes, indeed, yes, indeed, yes, indeed, she will)
 [00:13.67] There's a thin grey veil over her horizon
