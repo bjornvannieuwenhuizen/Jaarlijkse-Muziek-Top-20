@@ -86,7 +86,7 @@ export default {
   ],
   honorable: [
       {
-        title: "I Don't Want to Fall in Love", artist: "Amira Elfeky",
+        title: "I Don't Want to Fall in Love", artist: "Amira Elfeky", cover: "covers/it_was_only_a_dream.jpg",
         youtube: "https://youtu.be/I-AlqD2jQ58?si=apsvuqcRuOk8pqnM", start: "1:39"
       },
       {

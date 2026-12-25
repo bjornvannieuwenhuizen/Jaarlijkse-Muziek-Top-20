@@ -43,40 +43,40 @@ export default {
       {
         title: "Turkish Song of the Damned", artist: "Madra Salach",
         youtube: "https://youtu.be/wlhC5zka8Xc", start: "0:20",
-        lyrics: `I come, old friend, from Hell tonight
-Across the rotting sea
-Nor the nails of the cross, nor the blood of Christ
-Can bring you help this eve
-The dead have come to claim a debt from thee
-They stand outside your door fourscore and three
-Do you remember when the ship went down
-And you left me on the deck
-The captain's corpse jumped up
-And threw his arms around my neck
-For all these years I've had him on my back
-This debt cannot be paid with all your jack
-Did you keep a watch for the dead man's wind?
-Did you see the woman with the comb in her hand?
-She's wailing away on the wall on the strand
-As you danced to the Turkish song of the damned
-And as I sit and talk to you
-I see your face go white
-This shadow hanging over me
-It's no trick of the light
-The spectre on my back will soon be free
-The dead have come to claim a debt from me
-Did you keep a watch for the dead man's wind?
-Did you see the woman with the comb in her hand?
-Wailing away on the wall on the strand
-As you danced to the Turkish song of the damned
-Did you keep a watch for the dead man's wind?
-Did you see the woman with the comb in her hand?
-She was ailing away on the wall on the strand
-As you danced to the Turkish song of the damned
-Did you keep a watch for the dead man's wind?
-Did you see the woman with the comb in her hand?
-Wailing away on the wall on the strand
-As you danced to the Turkish song of the damned`
+        lyrics: `[0:25.6] I come, old friend, from Hell tonight
+[0:27.5] Across the rotting sea
+[0:29.7] Nor the nails of the cross, nor the blood of Christ
+[0:31.7] Can bring you help this eve
+[0:33.6] The dead have come to claim a debt from thee
+[0:37.6] They stand outside your door fourscore and three
+[0:41.7] Do you remember when the ship went down
+[0:43.9] And you left me on the deck
+[0:46.1] The captain's corpse jumped up
+[0:47.6] And threw his arms around my neck
+[0:50.0] For all these years I've had him on my back
+[0:54.0] This debt cannot be paid with all your jack
+[0:58.4] Did you keep a watch for the dead man's wind?
+[1:00.3] Did you see the woman with the comb in her hand?
+[1:02.3] She's wailing away on the wall on the strand
+[1:04.4] As you danced to the Turkish song of the damned
+[1:29.4] And as I sit and talk to you
+[1:31.4] I see your face go white
+[1:33.3] This shadow hanging over me
+[1:36.1] It's no trick of the light
+[1:37.6] The spectre on my back will soon be free
+[1:41.4] The dead have come to claim a debt from me
+[1:45.7] Did you keep a watch for the dead man's wind?
+[1:47.7] Did you see the woman with the comb in her hand?
+[1:50.0] Wailing away on the wall on the strand
+[1:51.9] As you danced to the Turkish song of the damned
+[1:54.1] Did you keep a watch for the dead man's wind?
+[1:55.9] Did you see the woman with the comb in her hand?
+[1:58.0] She was ailing away on the wall on the strand
+[2:00.1] As you danced to the Turkish song of the damned
+[2:02.3] Did you keep a watch for the dead man's wind?
+[2:04.0] Did you see the woman with the comb in her hand?
+[2:06.2] Wailing away on the wall on the strand
+[2:08.2] As you danced to the Turkish song of the damned`
       },
       {
         title: "Good Dream (White Horse)", artist: "Peter McPoland",
