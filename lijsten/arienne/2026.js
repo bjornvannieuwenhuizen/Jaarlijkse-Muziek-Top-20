@@ -2,31 +2,31 @@ export default {
   songs: [
       // ===== Top 5: AI-liedjes (Songria). #1 staat bovenaan; verplaats een blok om de volgorde te wijzigen =====
       {
-        title: "De Innerlijke Man van Arienne (2)", artist: "Songria (AI)",
+        title: "De Innerlijke Man van Arienne", artist: "AInneke",
         audio: "https://media.songria.com/songs/29-11-2026/08f2e38d0f6b440893ced34b4f34611d_jg_1.mp3",
         cover: "https://media.songria.com/covers/29-11-2026/177944a9-7ca7-4059-bdfa-bd33a91c66d9.jpg",
         start: "0:00"
       },
       {
-        title: "De Wijze Vrouw van Arienne (2)", artist: "Songria (AI)",
+        title: "De Wijze Vrouw van Arienne", artist: "AInekke",
         audio: "https://media.songria.com/songs/28-11-2026/acb5f76092264218b2bfa63398094db1_jg_1.mp3",
         cover: "https://media.songria.com/covers/28-11-2026/40be936c-bd3c-411b-b194-213276b7b424.jpg",
         start: "0:00"
       },
       {
-        title: "Het Meisje van Arienne (2)", artist: "Songria (AI)",
+        title: "Het Meisje van Arienne", artist: "AInekke",
         audio: "https://media.songria.com/songs/20-11-2026/0347ae435be9405890131bf326896d66_jg_1.mp3",
         cover: "https://media.songria.com/covers/20-11-2026/f05fe294-2089-4a51-a6d9-425a0f410b7b.jpg",
         start: "0:00"
       },
       {
-        title: "De Vonk van het Jongetje (2)", artist: "Songria (AI)",
+        title: "De Vonk van het Jongetje", artist: "AInekke",
         audio: "https://media.songria.com/songs/20-11-2026/7a6d253cb5894f19a929fd0270828c85_jg_1.mp3",
         cover: "https://media.songria.com/covers/20-11-2026/abeaf135-0194-4bf6-9740-aa0dab271879.jpg",
         start: "0:00"
       },
       {
-        title: "De Regisseur (Schilden van je Innerlijke Familie)", artist: "Songria (AI)",
+        title: "De Regisseur (Schilden van je Innerlijke Familie)", artist: "AInekke",
         audio: "https://media.songria.com/songs/19-11-2026/b6f3859ddc734eb2bd5d311beafd133e_jg_0.mp3",
         cover: "https://media.songria.com/covers/20-11-2026/d1e01026-7e19-4773-bca8-6e705063c5fe.jpg",
         start: "0:00"
