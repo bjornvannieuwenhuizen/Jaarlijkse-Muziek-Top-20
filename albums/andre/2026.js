@@ -17,15 +17,18 @@ export default {
     },
     {
       title: "It's a Hell of an Age", artist: "Madra Salach",
-      youtube: "",
+      youtube: "https://music.youtube.com/playlist?list=OLAK5uy_nFtozrPSa2fCjGct5VNh4DioR4rGzH1m0&si=UaUa44Rzgx8Bpy1K&drli=1", 
+      tracks: [1, 3, 4]
     },
     {
       title: "It Goes On", artist: "Westside Cowboy",
-      youtube: "",
+      youtube: "https://music.youtube.com/playlist?list=OLAK5uy_lgLMBDKzWbej2X745rksLKnSegPeZFI_o&si=mJilv2Ji72OyixnL&drli=1", 
+      tracks: [1, 3, 7]
     },
     {
       title: "Live at Carnegie Hall", artist: "Cameron Winter",
-      youtube: "",
+      youtube: "https://music.youtube.com/playlist?list=OLAK5uy_kVHUn5Ep-d5aTIpQ_tJg9rCSIhbFq7vRE&si=EB8diR2mOQtvBRSJ&drli=1",
+      tracks: [1, 5, 8]
     },
     {
       title: "The Entertainment", artist: "The Clockworks",
@@ -34,7 +37,8 @@ export default {
     },
     {
       title: "Boys Cry Too", artist: "The Haunted Youth",
-      youtube: "",
+      youtube: "https://music.youtube.com/playlist?list=OLAK5uy_lwdgPzOP4KBdV9TcRRcEOZrO6qnw1iczA&si=6hKh2ASig6sffUzS&drli=1",
+      tracks: [3, 4, 7]
     },
     {
       title: "Lost Weekend", artist: "Phoebe Bridgers",
@@ -43,23 +47,28 @@ export default {
     },
     {
       title: "Violins", artist: "Blondshell",
-      youtube: "",
+      youtube: "https://music.youtube.com/playlist?list=OLAK5uy_mHDG2fHDjpfFqKqiOnnBIDwups7fREWOU&si=UvIrZs4DV18ii_3H&drli=1",
+      tracks: [1, 2, 6]
     },
     {
       title: "Blood of Your Empire", artist: "PRESIDENT",
-      youtube: "",
+      youtube: "https://music.youtube.com/playlist?list=OLAK5uy_nTq7K6DokjIjnHjBGZ1CBrL4VNWd_9Sgc&si=dwj-Cevia0xaPQNb&drli=1",
+      tracks: [2, 3, 5]
     },
     {
       title: "Distance in Static", artist: "Bonobo",
-      youtube: "",
+      youtube: "https://music.youtube.com/playlist?list=OLAK5uy_ms61n6nRPno5Hugm_sYyeCPN9CdFuAlxA&si=IH7nSnN634o0gL2r&drli=1",
+      tracks: [4, 7, 12]
     },
     {
-      title: "Malandra", artist: "AO",
-      youtube: "",
+      title: "Malandra", artist: "Ão",
+      youtube: "https://music.youtube.com/playlist?list=OLAK5uy_mpY4B-iNh2wWJOiU2D_mn0YeawoRUJBVk&si=Og1dkPxJplCT-7u7&drli=1",
+      tracks: [2, 3, 5]
     },
     {
       title: "DIGITiZE", artist: "HAAi",
-      youtube: "",
+      youtube: "https://music.youtube.com/playlist?list=OLAK5uy_m0kQ08hqDNxg_Ec2e5NZId9IggduBLTdY&si=CSEMX6pINxqYjS3K&drli=1",
+      tracks: [3, 5, 9]
     },
     {
       title: "Lost on You", artist: "Tigers Jaw",
@@ -73,19 +82,23 @@ export default {
     },
     {
       title: "A Short History of Decay", artist: "Nothing",
-      youtube: "",
+      youtube: "https://music.youtube.com/playlist?list=OLAK5uy_kobZrAbOaCdHNVdDBxQ6GQEIP3I11UHPU&si=bv7ctQ62pE-1WP__&drli=1",
+      tracks: [2, 5, 6]
     },
     {
       title: "A Blooming Body", artist: "Cinder Well",
-      youtube: "",
+      youtube: "https://music.youtube.com/playlist?list=OLAK5uy_n0x3JmyLbgRhhMJV-6eR1g9PVWkOwqHV8&si=3LrF7BY1M7BCJjcO&drli=1",
+      tracks: [1, 2, 4]
     },
     {
       title: "What's in Between", artist: "Radio Free Alice",
-      youtube: "",
+      youtube: "https://music.youtube.com/playlist?list=OLAK5uy_nDFbWC1SCQkjtR5nn_fGAcqljZI13ZG4I&si=iaNpQ8ROJtmahJga&drli=1",
+      tracks: [3, 5, 7]
     },
     {
       title: "Total Dive", artist: "Brown Horse",
-      youtube: "",
+      youtube: "https://music.youtube.com/playlist?list=OLAK5uy_kvijiwk9szCK4KuiRJkvLab3ry0eVA_z8&si=04U5dSVO49v8k7j2&drli=1",
+      tracks: [1, 2, 3]
     },
   ],
   honorable: [],

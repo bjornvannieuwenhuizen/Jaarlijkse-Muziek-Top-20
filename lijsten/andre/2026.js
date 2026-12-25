@@ -2,28 +2,28 @@ export default {
   songs: [
       {
         title: "Reflection", artist: "Holding Absence",
-        youtube: "", start: ""
+        youtube: "https://youtu.be/X4qxOMUTIDg?si=YJOTFZ6gixYscEjk", start: "1:34"
       },
       {
         title: "Ribbon Factory", artist: "Madra Salach",
-        youtube: "", start: ""
+        youtube: "https://youtu.be/TKphLcWKKCU?si=DXDPzBVLEXmNb9X-", start: "1:55"
       },
       {
         title: "Lost Boys", artist: "Phoebe Bridgers",
-        youtube: "", start: ""
+        youtube: "https://youtu.be/4KXnboPN1p4?si=Eug-JS8SWqJvpqcC", start: "2:00"
       },
       // link van Karlijn (zelfde nummer); starttijd nog invullen
       {
         title: "Pin Up Boys", artist: "Westside Cowboy",
-        youtube: "https://youtu.be/MxxodMXmcIs", start: ""
+        youtube: "https://youtu.be/MxxodMXmcIs?si=kuyQC4I2zF98szbG", start: "2:03", offset: 14,
       },
       {
         title: "Back", artist: "A Slice of Life",
-        youtube: "", start: ""
+        youtube: "https://youtu.be/ho0CdsDeeZM?si=6GnRn9DM1gkUtcSK", start: "2:20"
       },
       {
         title: "Fur Elise", artist: "Blondshell",
-        youtube: "", start: ""
+        youtube: "https://youtu.be/m1pJ3WNwlCo?si=q7TGfolNc-F7QBFT", start: "2:52"
       },
       // overlap met Bjorn: link, starttijd, lyrics en offset overgenomen
       {
@@ -88,11 +88,11 @@ export default {
       },
       {
         title: "falling to pieces", artist: "The Haunted Youth",
-        youtube: "", start: ""
+        youtube: "https://youtu.be/oVVLEVuifwY?si=UsgBDnh1QOp7geRo", start: "3:38"
       },
       {
         title: "Shipwrecked!", artist: "Enter Shikari",
-        youtube: "", start: ""
+        youtube: "https://youtu.be/bfatP7c6bPw?si=1Yk7FgpQL6vAEe58", start: "0:41"
       },
       // overlap met Bjorn: link, starttijd, lyrics en offset overgenomen
       {
@@ -101,45 +101,45 @@ export default {
       },
       {
         title: "Starless", artist: "A Perfect Circle",
-        youtube: "", start: ""
+        youtube: "https://youtu.be/6qjZPK2oTQ8?si=J-rGYXPSpxPSecTq", start: "2:42"
       },
       {
         title: "Sleepwalker", artist: "PRESIDENT",
-        youtube: "", start: ""
+        youtube: "https://youtu.be/OQ_gW611Cp0?si=Kaz4AQ1tx9UTGA3H", start: "2:17"
       },
       {
         title: "Only Light Fills The Frame", artist: "Being As An Ocean",
-        youtube: "", start: ""
+        youtube: "https://youtu.be/telGZASDSKE?si=wyNwpK0tqPonDCnY", start: "3:15"
       },
       // link van Anneke (zelfde nummer); starttijd nog invullen
       {
         title: "So Nearly", artist: "Lonely the Brave",
-        youtube: "https://youtu.be/pXWfW5mWUOA", start: ""
+        youtube: "https://youtu.be/pXWfW5mWUOA?si=PP6aOIC55jpY--I6", start: "2:11"
       },
       {
         title: "BREEZER", artist: "Tigers Jaw",
-        youtube: "", start: ""
+        youtube: "https://youtu.be/cv3JDZngzVg?si=TtL06vx94qyhwog-", start: "1:19"
       },
       {
         title: "DEEPSEEK", artist: "Grimes",
-        youtube: "", start: ""
+        youtube: "https://youtu.be/RP-B7N9NNt4?si=A0CQGL5d6eCRtcr5", start: "2:44"
       },
       {
         title: "I Love You but I Don't Like You", artist: "Keep Shelly In Athens",
-        youtube: "", start: ""
+        youtube: "https://youtu.be/_bTlUc2-BWk?si=cIE5E5ts0pqOJ3g_", start: "0:43"
       },
       // link van Karlijn (zelfde nummer); starttijd nog invullen
       {
         title: "Billy Came Back", artist: "This Is Lorelei",
-        youtube: "https://youtu.be/LkvqdXBpQss", start: ""
+        youtube: "https://youtu.be/LkvqdXBpQss?si=zjKI7EXMMUTStM5-", start: "1:16"
       },
       {
         title: "Lunch Money", artist: "Radio Free Alice",
-        youtube: "", start: ""
+        youtube: "https://youtu.be/_mBpeShC5EQ?si=2U_fvKbERfW8ol1j", start: "1:52"
       },
       {
         title: "Sometimes – Page St. Sound Lab Sessions", artist: "Shawn James, Damien Jurado, Ann Annie",
-        youtube: "", start: ""
+        youtube: "https://youtu.be/TFbAme-vwBk?si=pscFvR4erwwSK6W9", start: "2:20"
       },
   ],
   honorable: [],

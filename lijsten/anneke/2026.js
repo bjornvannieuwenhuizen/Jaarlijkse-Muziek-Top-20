@@ -2,25 +2,25 @@ export default {
   songs: [
       {
         title: "As Above", artist: "Phoebe Bridgers",
-        youtube: "https://youtu.be/m9x6TAEEnQ0", start: "2:05"
+        youtube: "https://youtu.be/b94MzlseGXc?si=zJ8fEWPpjVrle1Vs", start: "2:05"
       },
       {
         title: "Best Days", artist: "The Clockworks",
-        youtube: "https://youtu.be/MV_2_tzfb8w", start: "0:50"
+        youtube: "https://youtu.be/MV_2_tzfb8w?si=0oiGPPEwaLqwROa7", start: "0:50"
       },
       {
         title: "Soon I Might Be Going", artist: "Neil Young & The Chrome Hearts",
-        youtube: "https://youtu.be/jnDHgQ4Xw6o", start: "0:25"
+        youtube: "https://youtu.be/jnDHgQ4Xw6o?si=Iaxsrxxdlsvjy6uW", start: "0:25"
       },
       // 'vanaf het begin of bij 1:50'
       {
         title: "Stronger Together", artist: "Tori Amos",
-        youtube: "https://youtu.be/O8LPsY5HBp4", start: "0:00"
+        youtube: "https://youtu.be/O8LPsY5HBp4?si=_VFJ_TzJ4u4lYgAA", start: "1:50"
       },
       // zelfde video als Bjorn: lyrics en offset overgenomen
       {
         title: "Machine", artist: "Architects",
-        youtube: "https://youtu.be/z5e-Fud8Nxs", start: "0:46", offset: 5
+        youtube: "https://youtu.be/z5e-Fud8Nxs?si=shuc43izYUUj6oV0", start: "0:46", offset: 5
       },
       {
         title: "Knotted", artist: "Blondshell",
@@ -120,7 +120,7 @@ export default {
       // alleen op Spotify te vinden volgens Anneke; 'vanaf: maakt niet uit'
       {
         title: "Avenue", artist: "Matteo Myderwyk",
-        youtube: "", start: ""
+        youtube: "https://youtu.be/lxt8nbINzhw?si=TRmy0OqsI_5BmGmi", start: "0:00"
       },
   ],
   honorable: [],
