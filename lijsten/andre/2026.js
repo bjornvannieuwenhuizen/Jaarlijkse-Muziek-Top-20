@@ -19,7 +19,7 @@ export default {
       },
       {
         title: "Back", artist: "A Slice of Life",
-        youtube: "https://youtu.be/ho0CdsDeeZM?si=6GnRn9DM1gkUtcSK", start: "2:20",
+        youtube: "https://youtu.be/ho0CdsDeeZM?si=6GnRn9DM1gkUtcSK", start: "0:31",
         lyrics:`[0:42.8] don't turn your back on me
 [0:46.1] i'm not the same guy anymore
 [0:49.8] for all we knew our love was weaker than before
