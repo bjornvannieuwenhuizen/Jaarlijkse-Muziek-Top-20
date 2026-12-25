@@ -1,7 +1,7 @@
 export default {
   songs: [
       {
-        title: "As Above", artist: "Phoebe Bridgers",
+        title: "As Above", artist: "Phoebe Bridgers", album: "Lost Weekend",
         youtube: "https://youtu.be/b94MzlseGXc?si=zJ8fEWPpjVrle1Vs", start: "2:05"
       },
       {
@@ -32,22 +32,47 @@ export default {
       },
       {
         title: "The Meaning of Flowers", artist: "Agnes Obel",
-        youtube: "https://youtu.be/AfHghNbUHIA", start: "0:28"
+        youtube: "https://youtu.be/1xnm4JQ3qD0?si=DNI7XlAlNFHT5yX9", start: "0:28"
       },
       {
         title: "Lies", artist: "Zach Bryan, Lana Del Rey",
-        youtube: "https://youtu.be/nhR-Ka-aKUs", start: "1:20"
+        youtube: "https://youtu.be/0g0-CRq6lO0?si=Wk672LoPMSCwJH__", start: "1:20"
       },
       {
         title: "100 Levens", artist: "Stef Bos",
-        youtube: "https://youtu.be/vd7Xb1KmT-c", start: "1:04"
+        youtube: "https://youtu.be/vd7Xb1KmT-c", start: "1:04",
+        lyrics:`Ik heb hier honderd levens zien passeren
+In dit huis, in deze kamers, in de tijd
+Ik heb hier honderd levens zien passeren
+En soms zag ik een deel van mij
+Zag de acteur die elke rol kon spelen
+Alleen soms zichzelf niet meer kon zijn
+Zag de coureur die nooit geleerd had op te geven
+En in de hel van het noorden de weg vond naar de eeuwigheid
+Ik heb hier honderd levens zien passeren
+In dit huis, in deze kamers, in de tijd
+Ik heb hier honderd levens zien passeren
+En soms zag ik een deel van mij
+Zag de verwarring van een politieke leider
+Schaakmat in zijn eigen labyrinth
+Zag een zanger die zichzelf was verloren
+Door de roem en het spotlicht dat verblind
+Ik heb hier honderd levens zien passeren
+In dit huis, in deze kamers, in de tijd
+Ik heb hier honderd levens zien passeren
+En soms zag ik een deel van mij
+Ik hoorde verhalen over schoonheid, verhalen van gemis
+Verhalen over wat ooit was en dat wat niet meer is
+Mm, mm-mm
+Ik heb hier honderd levens zien passeren
+Hier in dit huis van mij, hier in dit huis van mij`
       },
       {
         title: "What If", artist: "The Wanderer",
         youtube: "https://youtu.be/CqxKSCyYIjc", start: "0:47"
       },
       {
-        title: "I Can't Wait", artist: "Phoebe Bridgers, Cameron Winter",
+        title: "I Can't Wait", artist: "Phoebe Bridgers",
         youtube: "https://youtu.be/hU-gnl8WLP0", start: "2:00"
       },
       {
@@ -102,11 +127,11 @@ export default {
       },
       {
         title: "Void", artist: "Alan Walker, Sorana",
-        youtube: "https://youtu.be/noqLtPf6M6A", start: "1:02"
+        youtube: "https://youtu.be/XvzNL27dspw?si=2TBgwjW10uL4KgUI", start: "1:02"
       },
       {
         title: "So Nearly", artist: "Lonely the Brave",
-        youtube: "https://youtu.be/pXWfW5mWUOA", start: "0:39"
+        youtube: "https://youtu.be/pXWfW5mWUOA", start: "0:39", offset: 1,
       },
       // 'vanaf het begin of vanaf 2:17'
       {
