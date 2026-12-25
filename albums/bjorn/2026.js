@@ -72,6 +72,11 @@ export default {
     tracks: [3, 6, 8],
   },
   {
+      title: "Cannonball", artist: "Man/Woman/Chainsaw",
+      youtube: "https://music.youtube.com/playlist?list=OLAK5uy_lmTBc_IS3ok2FJ70Oh8O2cVgW4wZ9G8Rk&si=5II-BLWrNCrTVrnJ&drli=1",
+      tracks: [1, 5, 6]
+  },
+  {
     title: "Axis Mundi", artist: "Imminence",
     youtube: "https://music.youtube.com/playlist?list=OLAK5uy_lzeRq7jDnG2Qkp2lLd3KvwHv-9irTFb5M&si=nv3sDFVTSIh7iDBl&drli=1",
     tracks: [2, 5, {track: 6, start: "2:12"}],
@@ -96,11 +101,11 @@ export default {
     youtube: "https://music.youtube.com/playlist?list=OLAK5uy_lwEOEZTPnlz6CKaRodIO-VRvReApPRlcg&si=JHhjVATrcXl4Aupt&drli=1",
     tracks: [{track: 3, start: "1:47"}, 4, 8],
   },
-  {
-    title: "Empty Hands", artist: "Poppy",
-    youtube: "https://music.youtube.com/playlist?list=OLAK5uy_m59DhfnYVsuczquL42sOF3OP_X2jmBxwU&si=QnX8brdYXFFnrhZP&drli=1",
-    tracks: [3, 5, 7],
-  },
+  // {
+  //   title: "Empty Hands", artist: "Poppy",
+  //   youtube: "https://music.youtube.com/playlist?list=OLAK5uy_m59DhfnYVsuczquL42sOF3OP_X2jmBxwU&si=QnX8brdYXFFnrhZP&drli=1",
+  //   tracks: [3, 5, 7],
+  // },
   // {
   //   title: "Sunset Blush", artist: "Sadness",
   //   youtube: "https://music.youtube.com/playlist?list=OLAK5uy_mdkEgJ3lsWNiQJOFz_5aHo2heWSvCr1Eo&si=oJkfnNIUaowi_-OU&drli=1",

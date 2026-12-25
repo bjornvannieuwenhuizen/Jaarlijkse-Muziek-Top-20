@@ -1,12 +1,9 @@
 export default {
   albums: [
     {
-      title: "All My Demons Greeting Me as a Friend (The Moth Tapes)", artist: "AURORA",
-      youtube: "",
-    },
-    {
       title: "Nowhere, at Last", artist: "Broadside",
-      youtube: "",
+      youtube: "https://music.youtube.com/playlist?list=OLAK5uy_nt64fLJSPKpNgVeOQNoKLZ4v5lnITq2MA&si=g_UGnk7OmZwGmhBJ&drli=1",
+      tracks: [5, 8, 9]
     },
     {
       title: "Happier Now", artist: "Movements",
@@ -19,16 +16,24 @@ export default {
       tracks: [1, 2, 3],
     },
     {
-      title: "Suitcase Child", artist: "Ise",
-      youtube: "",
+      title: "Suitcase Child", artist: "ise",
+      tracklist: ["Powerless", "Remember?", "Kid", "Driveway", "Just a Lie",
+              "Held You Longer", "When You Are Around", "Empty House", "Suitcase Child", "Homesick"],
+      clips: [
+      { title: "Remember?", track: 2, youtube: "https://music.youtube.com/watch?v=_1Ix8doAaVg&si=Q9apOZ3vAk03-QnQ&drli=1", start: "0:50", end: "1:10" },
+      { title: "When You Are Around", track: 7, youtube: "https://music.youtube.com/watch?v=Bk4ht25jvOE&si=5yVRiPIBSAv4rStc&drli=1", start: "0:50", end: "1:10" },
+      { title: "Homesick", track: 10, youtube: "https://music.youtube.com/watch?v=xkNcZ4Ax_yI&si=74M7b-lAcwN6C4Gw&drli=1", start: "0:50", end: "1:10" },
+      ],
     },
     {
       title: "Not Broken Enough", artist: "Catch Your Breath",
-      youtube: "",
+      youtube: "https://music.youtube.com/playlist?list=OLAK5uy_mcYQbP1iF51WKMHgbtONewo64qIIg0MWo&si=qK0YM2TW2UA27zXa&drli=1",
+      tracks: [5, 7, 8]
     },
     {
       title: "Blood of Your Empire", artist: "PRESIDENT",
-      youtube: "",
+      youtube: "https://music.youtube.com/playlist?list=OLAK5uy_nTq7K6DokjIjnHjBGZ1CBrL4VNWd_9Sgc&si=dwj-Cevia0xaPQNb&drli=1",
+      tracks: [2, 3, 5]
     },
     {
       title: "Modern Life Is Lonely", artist: "Holding Absence",
@@ -52,7 +57,8 @@ export default {
     },
     {
       title: "Cannonball", artist: "Man/Woman/Chainsaw",
-      youtube: "",
+      youtube: "https://music.youtube.com/playlist?list=OLAK5uy_lmTBc_IS3ok2FJ70Oh8O2cVgW4wZ9G8Rk&si=5II-BLWrNCrTVrnJ&drli=1",
+      tracks: [1, 5, 6]
     },
     {
       title: "Sunset Blush", artist: "Sadness",
@@ -72,8 +78,15 @@ export default {
     },
     {
       title: "It Was Only a Dream", artist: "Amira Elfeky",
-      youtube: "",
+      youtube: "https://music.youtube.com/playlist?list=OLAK5uy_ksyACIkfA-ZI4pdAS_ESJCQ1rtcbX4V3Q&si=M6Onro12oIuXp822&drli=1",
+      tracks: [1, 2, 4]
     },
   ],
-  honorable: [],
+  honorable: [
+    {
+      title: "All My Demons Greeting Me as a Friend (The Moth Tapes)", artist: "AURORA",
+      youtube: "https://music.youtube.com/playlist?list=OLAK5uy_lJGsAUSc0Bf2GafhCHrddRoXCmnlbOS3k&si=73kq7PBJ4C1qne-U&drli=1",
+      tracks: [5, 8, 14]
+    },
+  ],
 };

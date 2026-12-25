@@ -126,7 +126,7 @@ export default {
         youtube: "https://youtu.be/6qjZPK2oTQ8?si=J-rGYXPSpxPSecTq", start: "2:42"
       },
       {
-        title: "Sleepwalker", artist: "PRESIDENT", album: "Blood Of Your Empire", cover: "covers/blood_of_your_empire",
+        title: "Sleepwalker", artist: "PRESIDENT", album: "Blood Of Your Empire", cover: "covers/blood_of_your_empire.jpg",
         youtube: "https://youtu.be/OQ_gW611Cp0?si=Kaz4AQ1tx9UTGA3H", start: "2:17", offset: -7.2
       },
       {
