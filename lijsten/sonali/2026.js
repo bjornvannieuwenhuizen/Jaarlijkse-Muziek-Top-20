@@ -8,11 +8,73 @@ export default {
       // overlap met Bjorn: link, starttijd, lyrics en offset overgenomen
       {
         title: "Crestfallen", artist: "Imminence", album: "Axis Mundi",
-        youtube: "https://youtu.be/Wrq85CtBYh8", start: "2:18"
+        youtube: "https://youtu.be/Wrq85CtBYh8", start: "0:00"
       },
       {
-        title: "Morning Shall Come", artist: "AURORA, Bear McCreary",
-        youtube: "https://youtu.be/1Iga35OFeNE?si=dQ3vBatj9wZQScRO", start: "3:02"
+        title: "Morning Shall Come", artist: "AURORA, Bear McCreary", cover: "covers/morning_shall_come.jpg"
+        youtube: "https://youtu.be/1Iga35OFeNE?si=dQ3vBatj9wZQScRO", start: "3:02",
+        lyrics: `[00:05.65]My battle lost
+[00:08.97]I am far from home
+[00:13.70]My armour lays
+[00:16.38]Shattered on my knees
+[00:20.74]
+[00:21.87]My path has strayed
+[00:25.61]Now I fight alone
+[00:29.94]Dawn shall never break
+[00:33.20]Never break
+[00:35.03]Never break for me
+[00:44.02]Mm
+[00:47.24]
+[00:51.70]Through ages we
+[00:54.89]Fought a long defeat
+[00:58.90]My hope remained
+[01:01.66]In those days of dawn
+[01:05.62]
+[01:06.75]When by your side
+[01:10.03]Darkness made retreat
+[01:14.23]But shadows reach
+[01:17.47]Now that you are gone
+[01:21.97]
+[01:22.25]Look to the sunrise
+[01:29.35]Over the far horizon
+[01:36.71]Song of the sunrise
+[01:43.50]Promise me one day
+[01:49.71]Morning shall come (Morning shall come)
+[01:57.11]Morning shall come (Ooh)
+[02:02.01]
+[02:05.90]That silver light
+[02:09.07]Starlike in your eyes
+[02:13.04]An age ago
+[02:15.24]Dancing through the leaves
+[02:19.46]
+[02:19.97]You gave me strength
+[02:23.53]Under starlit skies
+[02:27.77]As golden roots
+[02:30.61]Strengthen golden trees
+[02:35.25]
+[02:35.74]Look to the sunrise
+[02:42.98]Over the far horizon
+[02:50.31]Song of the sunrise
+[02:57.41]Promise me one day
+[03:03.56]Morning shall come (Ah, ah, ah)
+[03:06.57]
+[03:06.66]Ah, ah, ah, ah, ah, ah
+[03:13.61]Ah, ah, ah, ah, ah, ah
+[03:20.97]Ah, ah, ah, ah, ah, ah
+[03:28.41]Ah, ah, ah, ah, ah, ah
+[03:34.27]
+[03:34.78]Look to the sunrise
+[03:42.23]Over the far horizon
+[03:49.58]Song of the sunrise
+[03:56.37]Promise me one day
+[04:02.63]
+[04:03.70]Light shall find her way
+[04:11.07]Dark shall melt away
+[04:19.54]
+[04:20.57]And morning shall come (Mm)
+[04:28.11]Morning shall come (Mm)
+[04:35.92]Morning shall come (Shall come, ah)
+[04:43.20]Morning shall come`
       },
       {
         title: "Nowhere, at Last", artist: "Broadside",
@@ -31,7 +93,7 @@ export default {
         youtube: "https://youtu.be/C5_BH-eCXzs?si=yMtISfEMnYP_iiTA", start: "1:42"
       },
       {
-        title: "This Will Divide Us", artist: "PRESIDENT",
+        title: "This Will Divide Us", artist: "PRESIDENT", cover: "covers/blood_of_your_empire",
         youtube: "https://youtu.be/QDESAAAltJc?si=GIuFN4fS9zkTYaJa", start: "1:36"
       },
       {
@@ -51,11 +113,11 @@ export default {
         youtube: "https://youtu.be/QIq8arvlX7A?si=PDqSvXyhZ8ZwNWRo", start: "2:02"
       },
       {
-        title: "ADDICTED TO THE HABIT", artist: "SCATTERBRAIN",
+        title: "ADDICTED TO THE HABIT", artist: "SCATTERBRAIN", cover: "covers/addicted_to_the_habit.jpg", 
         youtube: "https://youtu.be/B026tgzZkVg?si=d50fk5mEyzFWZCMe", start: "1:39"
       },
       {
-        title: "Tongue", artist: "Fontaines D.C.",
+        title: "Tongue", artist: "Fontaines D.C.", album: "Dopamine Chamber",
         youtube: "https://youtu.be/5OsIwKHppho?si=mb4wPnXLRtDM9xDK", start: "0:00"
       },
       {
@@ -91,7 +153,7 @@ export default {
       },
       {
         title: "Don't Speak", artist: "Culture Wars",
-        youtube: "https://youtu.be/B4MkcnozfYQ?si=lnbN6PdrfHlBQCY3", start: "2:29"
+        youtube: "https://youtu.be/B4MkcnozfYQ?si=lnbN6PdrfHlBQCY3", start: "2:29", offset: 1.0
       },
       {
         title: "Hanging Out to Dry", artist: "Florence Road",
@@ -99,11 +161,19 @@ export default {
       },
       {
         title: "Whisper", artist: "Wings of Desire",
-        youtube: "https://youtu.be/FJvNn_CxF9I?si=J9oGynWnI-TeIsJE", start: "0:50"
+        youtube: "https://youtu.be/FJvNn_CxF9I?si=J9oGynWnI-TeIsJE", start: "0:50",
+        lyrics: `Under a sky, it waits for you
+In everything you ever wanted
+Your everlasting bruise
+It breathes you in, when you are low
+Don′t let it take, 'cause you don′t need it
+Your everlasting blues
+I heard your whisper
+I heard your whisper`
       },
       {
         title: "Dead Man Walking", artist: "Against The Current",
-        youtube: "https://youtu.be/Wvw88922qVY?si=AcnCkSdSny0rlR_K", start: "1:25"
+        youtube: "https://youtu.be/Wvw88922qVY?si=AcnCkSdSny0rlR_K", start: "1:25", offset: 3.5
       },
   ],
 };
