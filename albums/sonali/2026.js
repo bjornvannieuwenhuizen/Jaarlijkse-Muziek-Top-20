@@ -85,7 +85,7 @@ export default {
   honorable: [
     {
       title: "All My Demons Greeting Me as a Friend (The Moth Tapes)", artist: "AURORA",
-      youtube: "https://music.youtube.com/playlist?list=OLAK5uy_lJGsAUSc0Bf2GafhCHrddRoXCmnlbOS3k&si=73kq7PBJ4C1qne-U&drli=1",
+      youtube: "https://music.youtube.com/playlist?list=OLAK5uy_kCoJBPlAiDVbAF0RwSxBEa0mv5z0QqZMw&si=0EAZEFVd1INR3mN8&drli=1",
       tracks: [5, 8, 14]
     },
   ],
