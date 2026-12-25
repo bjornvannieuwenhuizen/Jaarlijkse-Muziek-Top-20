@@ -132,6 +132,11 @@ Printed and permanent like a tattoo`
         youtube: "https://youtu.be/O8LPsY5HBp4", start: "0:00"
       },
       {
+        title: "What Was I Made For?", artist: "Enter Shikari", 
+        youtube: "https://youtu.be/7DQPDzuUcyk?si=5HZQ8A107B6ntd9z", start: "1:12",
+        
+      },
+      {
         title: "Trop", artist: "Angèle, Soulwax",
         youtube: "https://youtu.be/ojbhur8ARCU?si=pBEzOiyjYPdDixCU", start: "0:06"
       },
