@@ -89,26 +89,26 @@ export default {
       {
         title: "Gemini Moon", artist: "Of The Wildside",
         youtube: "https://youtu.be/_G9OphoCnOk?si=XGQWuoxW0JrVCWaG", start: "1:02",
-        lyrics: `Under the glow of a Gemini moon
-We stand together reflecting its hue
-Embroider shadows are cast when we move
-Onto the ground that we′ve trodden or due
-And just like the branches and just like the leaves
-Of old ancient maples and tall evergreens
-We'll keep swaying and moving so free
-Forever dancing, dancing like the trees
-Upon a mountain that′s covered in cloud
-We stand together embraced in its shroud
-Rain droplets tumble and quicken in speed
-Onto the ground upon which we all feed
-And just like the branches and just like the leaves
-Of old ancient maples and tall evergreens
-We'll get drenched but we'll keep moving free
-Forever dancing, dancing like the trees
-Under the glow of a Gemini moon
-We stand together reflecting its hue
-Embroider shadows are cast and don′t move
-Printed and permanent like a tattoo`
+        lyrics: `[0:16.4] Under the glow of a Gemini moon
+[0:19.9] We stand together reflecting its hue
+[0:24.0] Embroider shadows are cast when we move
+[0:27.9] Onto the ground that we′ve trodden or due
+[0:31.8] And just like the branches and just like the leaves
+[0:35.8] Of old ancient maples and tall evergreens
+[0:39.6] We'll keep swaying and moving so free
+[0:43.7] Forever dancing, dancing like the trees
+[1:03.7] Upon a mountain that′s covered in cloud
+[1:07.4] We stand together embraced in its shroud
+[1:11.4] Rain droplets tumble and quicken in speed
+[1:15.4] Onto the ground upon which we all feed
+[1:19.3] And just like the branches and just like the leaves
+[1:23.3] Of old ancient maples and tall evergreens
+[1:27.2] We'll get drenched but we'll keep moving free
+[1:31.2] Forever dancing, dancing like the trees
+[2:07.0] Under the glow of a Gemini moon
+[2:10.8] We stand together reflecting its hue
+[2:14.8] Embroider shadows are cast and don′t move
+[2:18.7] Printed and permanent like a tattoo`
       },
       {
         title: "Movin' To The Sun", artist: "HUGEL, Ultra Naté",
@@ -134,7 +134,7 @@ Printed and permanent like a tattoo`
       {
         title: "What Was I Made For?", artist: "Enter Shikari", 
         youtube: "https://youtu.be/7DQPDzuUcyk?si=5HZQ8A107B6ntd9z", start: "1:12",
-        
+
       },
       {
         title: "Trop", artist: "Angèle, Soulwax",
@@ -166,7 +166,7 @@ Printed and permanent like a tattoo`
         youtube: "https://youtu.be/IfiKIt2XlyU?si=ID_Ih4a_2PHDIuFL", start: "3:06"
       },
       {
-        title: "I Will Overcome. - Live at the Royal Albert Hall", artist: "RAYE",
+        title: "I Will Overcome. - Live at the Royal Albert Hall", artist: "RAYE", cover: "covers/i_will_overcome.jpg",
         youtube: "https://youtu.be/Iy2FoVeIUXs?si=QuEiFpG9UeYTr8qA", start: "3:03", offset: 1.5,
         lyrics: `[00:00.27] I'll overcome (she will, she will, she will)
 [00:07.36] I'll overcome (yes, indeed, yes, indeed, yes, indeed, she will)
