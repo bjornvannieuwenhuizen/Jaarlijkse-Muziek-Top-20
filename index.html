@@ -716,9 +716,9 @@ function renderStats(){
   for(let i=0;i<names.length;i++)for(let j=i+1;j<names.length;j++){
     const A=S.ppl[names[i]],B=S.ppl[names[j]];
     const ss=[...A.songs].filter(k=>B.songs.has(k)).length,aa=[...A.arts].filter(k=>B.arts.has(k)).length;
-    pairs.push({t:names[i]+" & "+names[j],ss,aa})}
-  pairs.sort((a,b)=>b.ss-a.ss||b.aa-a.aa);
-  card("Smaakmatch","Wie hebben dezelfde nummers en artiesten gekozen?",pairs.slice(0,5).map(p=>({t:p.t,w:p.ss*10+p.aa,v:nl(p.ss,"nummer","nummers")+" · "+nl(p.aa,"artiest","artiesten")})));
+    pairs.push({t:names[i]+" & "+names[j],ss,aa,sc:aa*3+ss})}
+  pairs.sort((a,b)=>b.sc-a.sc||b.aa-a.aa);
+  card("Smaakmatch","Gedeelde artiesten tellen zwaarder dan gedeelde nummers",pairs.slice(0,5).map(p=>({t:p.t,w:p.sc,v:nl(p.aa,"artiest","artiesten")+" · "+nl(p.ss,"nummer","nummers")})));
   const uniq=names.map(n=>({n,u:[...S.ppl[n].songs].filter(k=>S.song[k].by.length===1).length,tot:S.ppl[n].songs.size})).sort((a,b)=>b.u/b.tot-a.u/a.tot);
   card("Meest eigenzinnig","Aandeel nummers dat niemand anders koos",uniq.map(x=>({t:x.n,w:x.u/x.tot,v:x.u+" van "+x.tot})));
   card("Alle nummers 1","De favoriet van iedereen",names.filter(n=>S.ppl[n].first).map(n=>({r:"★",t:S.ppl[n].first.title,sub:S.ppl[n].first.artist,v:n})),true);
