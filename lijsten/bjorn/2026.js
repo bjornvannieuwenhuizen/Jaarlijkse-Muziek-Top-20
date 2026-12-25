@@ -303,7 +303,47 @@ export default {
       },
       {
         titlee: "PROTOTYPE", artist: "Bring Me The Horizon, Sega Bodega, Sonic 4 Soundtrack", 
-        youtube: "https://youtu.be/uISnliKwvu8?si=nbpFwtMNi0HRP5Vo", start: "2:05"
+        youtube: "https://youtu.be/uISnliKwvu8?si=nbpFwtMNi0HRP5Vo", start: "2:05",
+        lyrics: `[00:13.27] Heartbeat banging on my chest like an SOS
+[00:18.72] It's the only thing telling me that I'm not done yet
+[00:24.86] What goes around, comes around, sow what you reaping
+[00:30.59] It's over now, take a bow, you hit your ceiling, your ceiling
+[00:37.06] Saw my ghost crash out in the pouring rain
+[00:42.85] Ego death, kamikaze in my brain
+[00:48.63] What goes around, comes around, sow what you reaping
+[00:54.15] It's over now, take a bow, you hit your ceiling (it's over)
+[01:00.11] So take me out of my body, don't erase me
+[01:05.19] I'm so high, I can't sleep, diamonds in my eyes
+[01:11.94] Can't break me, I don't give a damn if you all hate me
+[01:16.99] Tears run dry, you're faking, devoid by design
+[01:22.94] You're a prototype
+[01:36.18] Chaos flowing through my veins like a hurricane
+[01:41.72] There's a choir inside my head chanting, "Go away"
+[01:47.86] With friends like these, who needs enemies?
+[01:50.85] Who kick you back down when you're on your knees
+[01:53.86] Bang my head on the dash, so I won't forget
+[01:59.32] What goes around, comes around, sow what you reaping
+[02:05.45] It's over now, so take a bow, you hit your ceiling, it's over
+[02:11.24] So take me out of my body, don't erase me
+[02:16.23] I'm so high, I can't sleep, diamonds in my eyes
+[02:23.15] Can't break me, I don't give a damn if you all hate me
+[02:28.01] Tears run dry, you're faking, devoid by design
+[02:34.20] You're a prototype
+[02:40.22] You're a prototype
+[02:46.12] You're a prototype
+[02:52.03] You're a prototype
+[02:58.09] You're a prototype
+[03:03.98] You're a prototype
+[03:10.58] So take me out of my body, don't erase me
+[03:15.45] I'm so high, I can't sleep, diamonds in my eyes
+[03:22.40] Can't break me, I don't give a damn if you all hate me
+[03:27.14] Tears run dry, you're faking, devoid by design
+[03:33.25] You're a prototype
+[03:35.37] I carry your prototype
+[03:37.90] You're a prototype
+[03:40.79] I carry your prototype
+[03:43.80] You're a prototype
+[03:46.80] 7`
       }
     ],
     honorable: [
