@@ -142,7 +142,7 @@ export default {
         youtube: "https://youtu.be/kCyUOEslzt8", start: "0:00"
       },
       {
-        title: "Camera", artist: "Charli xcx", cover: "covers/camera.png"
+        title: "Camera", artist: "Charli xcx", cover: "covers/camera.png",
         youtube: "https://youtu.be/eO3zsYsDnbI", start: "0:02", offset: 3.0,
       },
       {
