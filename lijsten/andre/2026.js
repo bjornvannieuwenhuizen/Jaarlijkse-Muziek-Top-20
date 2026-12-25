@@ -15,11 +15,33 @@ export default {
       // link van Karlijn (zelfde nummer); starttijd nog invullen
       {
         title: "Pin Up Boys", artist: "Westside Cowboy",
-        youtube: "https://youtu.be/MxxodMXmcIs?si=kuyQC4I2zF98szbG", start: "2:03", offset: 14,
+        youtube: "https://youtu.be/MxxodMXmcIs?si=kuyQC4I2zF98szbG", start: "2:03", offset: 18.8,
       },
       {
         title: "Back", artist: "A Slice of Life",
-        youtube: "https://youtu.be/ho0CdsDeeZM?si=6GnRn9DM1gkUtcSK", start: "2:20"
+        youtube: "https://youtu.be/ho0CdsDeeZM?si=6GnRn9DM1gkUtcSK", start: "2:20",
+        lyrics:`don't turn your back on me
+i'm not the same guy anymore
+for all we knew our love was weaker than before
+there's more to life than this
+but we refuse to hear
+there's more to life than this
+restrained by all our fears
+don't say you're sorry
+i'm more thoughtful than you think
+our path is filled with cobbles
+i've been the weakest link
+stop the conversation
+I'm stronger than before
+Forget the hesitations
+I thought you wanted more
+more from life than this
+but we refuse to hear
+there's more to life than this
+restrained by all our fears
+please don't say that i'm forgettable
+cause i don't think, i'm forgettable at all
+don't turn your back on me`
       },
       {
         title: "Fur Elise", artist: "Blondshell",
@@ -104,17 +126,17 @@ export default {
         youtube: "https://youtu.be/6qjZPK2oTQ8?si=J-rGYXPSpxPSecTq", start: "2:42"
       },
       {
-        title: "Sleepwalker", artist: "PRESIDENT",
-        youtube: "https://youtu.be/OQ_gW611Cp0?si=Kaz4AQ1tx9UTGA3H", start: "2:17"
+        title: "Sleepwalker", artist: "PRESIDENT", album: "Blood Of Your Empire", cover: "covers/blood_of_your_empire",
+        youtube: "https://youtu.be/OQ_gW611Cp0?si=Kaz4AQ1tx9UTGA3H", start: "2:17", offset: -7.2
       },
       {
         title: "Only Light Fills The Frame", artist: "Being As An Ocean",
-        youtube: "https://youtu.be/telGZASDSKE?si=wyNwpK0tqPonDCnY", start: "3:15"
+        youtube: "https://youtu.be/telGZASDSKE?si=wyNwpK0tqPonDCnY", start: "3:15", offset: 2.5
       },
       // link van Anneke (zelfde nummer); starttijd nog invullen
       {
         title: "So Nearly", artist: "Lonely the Brave",
-        youtube: "https://youtu.be/pXWfW5mWUOA?si=PP6aOIC55jpY--I6", start: "2:11"
+        youtube: "https://youtu.be/pXWfW5mWUOA?si=PP6aOIC55jpY--I6", start: "2:11", offset: 1
       },
       {
         title: "BREEZER", artist: "Tigers Jaw",
@@ -139,7 +161,28 @@ export default {
       },
       {
         title: "Sometimes – Page St. Sound Lab Sessions", artist: "Shawn James, Damien Jurado, Ann Annie",
-        youtube: "https://youtu.be/TFbAme-vwBk?si=pscFvR4erwwSK6W9", start: "2:20"
+        youtube: "https://youtu.be/TFbAme-vwBk?si=pscFvR4erwwSK6W9", start: "2:20",
+        lyrics: `[00:12.92] I'm used to being alone
+[00:19.42] There are times it gets too rough
+[00:25.64] Sometimes I get so discouraged
+[00:32.08] And think that I'm never enough
+[01:04.34] You're used to getting knocked down
+[01:10.08] It ain't easy to pick yourself up
+[01:17.24] You never spread it around
+[01:23.74] & It never swallowed you up
+[01:28.29] Sometimes it's all ya got
+[01:34.79] Sometimes it's all that you need
+[01:41.25] Sometimes we all give up
+[01:47.54] Sometimes it's all I can see
+[02:24.81] Ain't it a shame
+[02:30.03] The way I'm playing a losing game
+[02:37.36] But ain't that the way it all goes
+[02:42.36] Caught up in the wonder of nobody knows
+[02:48.65] Sometimes it's all ya got
+[02:55.10] Sometimes it's all that you need
+[03:01.56] Sometimes we all give up
+[03:07.90] Sometimes it's all I can see
+[03:49.49] `
       },
   ],
   honorable: [],
