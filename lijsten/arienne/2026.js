@@ -134,7 +134,40 @@ export default {
       {
         title: "What Was I Made For?", artist: "Enter Shikari", 
         youtube: "https://youtu.be/7DQPDzuUcyk?si=5HZQ8A107B6ntd9z", start: "1:12",
+        lyrics: `[0:10.9] I used to float, now I just fall down
+[0:17.1] I used to know but I'm not sure now
+[0:23.3] What I was made for
+[0:29.4] What was I made for?
 
+[0:49.5] Takin' a drive, I was an ideal
+[0:54.0] Looked so alive, turns out I'm not real
+[0:59.9] Just something you paid for
+[1:06.3] What was I made for?
+
+[1:13.6] 'Cause I, I
+[1:17.6] I don't know how to feel
+[1:25.5] But I wanna try
+[1:31.7] I don't know how to feel
+[1:38.1] But someday, I might
+[1:44.2] Someday, I might
+
+[1:55.6] When did it end? All the enjoyment
+[2:01.8] I'm sad again, don't tell my boyfriend
+[2:07.6] It's not what he's made for
+[2:14.0] What was I made for?
+
+[2:21.2] 'Cause I, 'cause I
+[2:21.9] I don't know how to feel
+[2:27.1] But I wanna try
+[2:33.3] I don't know how to feel
+[2:39.4] But someday I might
+[2:46.0] Someday I might
+
+[2:57.1] Think I forgot how to be happy
+[3:03.3] Something I'm not, but something I can be
+[3:09.4] Something I wait for
+[3:15.6] Something I'm made for
+[3:24.2] Something I'm made for`
       },
       {
         title: "Trop", artist: "Angèle, Soulwax",
