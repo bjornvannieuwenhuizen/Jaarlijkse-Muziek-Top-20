@@ -351,9 +351,13 @@ export default {
         title: "Lightyears", artist: "Enter Shikari", 
         youtube: "https://youtu.be/rPS99OW_4Tg?si=0fszQwYV5GOZRnbw", start: "2:14"
       },
+      // {
+      //   title: "White Noise", artist: "Against The Current", album: "Till Death & Back", cover: "covers/till_death_and_back.jpg",
+      //   youtube: "https://youtu.be/ckW4k5nSMj4?si=HqEnfIWtU841pZZb", start: "1:58"
+      // },
       {
-        title: "White Noise", artist: "Against The Current", album: "Till Death & Back", cover: "covers/till_death_and_back.jpg",
-        youtube: "https://youtu.be/ckW4k5nSMj4?si=HqEnfIWtU841pZZb", start: "1:58"
+        title: "Only Girl", artist: "Man/Woman/Chainsaw",
+        youtube: "https://youtu.be/6CGR08BdwHA?si=iIFPo2uRhS80Mn4A", start: "0:00"
       },
       {
         title: "True Believers (Feat. Sam Carter)", artist: "DON BROCO, Sam Carter", album: "Nightmare Tripping", cover: "covers/nightmare_tripping.jpg",
