@@ -206,6 +206,10 @@ export default {
         youtube: "https://youtu.be/6j-XJuRRY78?si=uFvVWphQP0uFxpoM", start: "1:55"
       },
       {
+        title: "So Nearly", artist: "Lonely the Brave",
+        youtube: "https://youtu.be/pXWfW5mWUOA", start: "0:39", offset: 1,
+      },
+      {
         title: "Live by the Sword", artist: "Movements", album: "Happier Now", cover: "covers/happier_now.jpg",
         youtube: "https://youtu.be/KvCv4hQvJ1w?si=sTyUvlJMt6mXcYKt", start: "2:19"
       },
@@ -290,10 +294,6 @@ export default {
         youtube: "https://youtu.be/McVLJszrIz4?si=ygBnOXUC82EDRSBA", start: "2:50"
       },
       {
-        title: "I Only Let You Down Now", artist: "Ben Quad", cover: "covers/i_only_let_you_down_now.jpg", offset: 6.0,
-        youtube: "https://youtu.be/IBoyjRwyo8k?si=4yMuqyYa_07o-QUN", start: "2:10"
-      },
-      {
         title: "Primary Colors", artist: "Tigers Jaw", album: "Lost on You",
         youtube: "https://youtu.be/xYGFen7Mhog?si=sUoPvcuISZWPejeL", start: "1:33"
       },
@@ -302,9 +302,9 @@ export default {
         youtube: "https://youtu.be/Wrq85CtBYh8?si=B3aaK723IkzQsAgL", start: "2:18"
       },
       {
-        title: "Gravity", artist: "Hikes", album: "Winnower",
-        youtube: "https://youtu.be/TXbCvjInuvo?si=xf2y5QYItz9JvFgL", start: "2:26"
-      },
+        titlee: "PROTOTYPE", artist: "Bring Me The Horizon, Sega Bodega, Sonic 4 Soundtrack", 
+        youtube: "https://youtu.be/uISnliKwvu8?si=nbpFwtMNi0HRP5Vo", start: "2:05"
+      }
     ],
     honorable: [
       {
@@ -319,17 +319,25 @@ export default {
         title: "True Believers (Feat. Sam Carter)", artist: "DON BROCO, Sam Carter", album: "Nightmare Tripping", cover: "covers/nightmare_tripping.jpg",
         youtube: "https://youtu.be/PoB1Y-i-ORQ?si=mvQesyjqTJ5XwuJ3", start: "1:43"
       },
-      {
-        title: "lamb (feat. Kellin Quinn)", artist: "Julia Wolf, Kellin Quinn", cover: "covers/lamb.jpg",
-        youtube: "https://youtu.be/S6XpZqs6WY4?si=_hvaj42IczayO97P", start: "1:40"
-      },
+      // {
+      //   title: "lamb (feat. Kellin Quinn)", artist: "Julia Wolf, Kellin Quinn", cover: "covers/lamb.jpg",
+      //   youtube: "https://youtu.be/S6XpZqs6WY4?si=_hvaj42IczayO97P", start: "1:40"
+      // },
       // {
       //   title: "Diamond Morning", artist: "Karmanjakah", album: "Diamond Morning", 
       //   youtube: "https://youtu.be/rUuB7UR3-jQ?si=TlPcfVqT9e2F4rtV", start: "3:04"
       // },
       {
+        title: "I Only Let You Down Now", artist: "Ben Quad", cover: "covers/i_only_let_you_down_now.jpg", offset: 6.0,
+        youtube: "https://youtu.be/IBoyjRwyo8k?si=4yMuqyYa_07o-QUN", start: "2:10"
+      },
+      {
         title: "Kyoto Snow", artist: "Holding Absence", album: "Modern Life is Lonely", cover: "covers/modern_life_is_lonely.jpg",
         youtube: "https://youtu.be/c-vZmWf4XEM?si=HELurZvY3g3nQROp", start: "3:28"
       },
+      // {
+      //   title: "Gravity", artist: "Hikes", album: "Winnower",
+      //   youtube: "https://youtu.be/TXbCvjInuvo?si=xf2y5QYItz9JvFgL", start: "2:26"
+      // },
     ],
 };
