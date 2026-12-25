@@ -11,7 +11,7 @@ export default {
         youtube: "https://youtu.be/Wrq85CtBYh8", start: "0:00"
       },
       {
-        title: "Morning Shall Come", artist: "AURORA, Bear McCreary", cover: "covers/morning_shall_come.jpg"
+        title: "Morning Shall Come", artist: "AURORA, Bear McCreary", cover: "covers/morning_shall_come.jpg",
         youtube: "https://youtu.be/1Iga35OFeNE?si=dQ3vBatj9wZQScRO", start: "3:02",
         lyrics: `[00:05.65]My battle lost
 [00:08.97]I am far from home
