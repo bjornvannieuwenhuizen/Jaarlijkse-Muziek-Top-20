@@ -20,28 +20,28 @@ export default {
       {
         title: "Back", artist: "A Slice of Life",
         youtube: "https://youtu.be/ho0CdsDeeZM?si=6GnRn9DM1gkUtcSK", start: "2:20",
-        lyrics:`don't turn your back on me
-i'm not the same guy anymore
-for all we knew our love was weaker than before
-there's more to life than this
-but we refuse to hear
-there's more to life than this
-restrained by all our fears
-don't say you're sorry
-i'm more thoughtful than you think
-our path is filled with cobbles
-i've been the weakest link
-stop the conversation
-I'm stronger than before
-Forget the hesitations
-I thought you wanted more
-more from life than this
-but we refuse to hear
-there's more to life than this
-restrained by all our fears
-please don't say that i'm forgettable
-cause i don't think, i'm forgettable at all
-don't turn your back on me`
+        lyrics:`[0:42.8] don't turn your back on me
+[0:46.1] i'm not the same guy anymore
+[0:49.8] for all we knew our love was weaker than before
+[0:56.9] there's more to life than this
+[1:00.3] but we refuse to hear
+[1:03.3] there's more to life than this
+[1:06.9] restrained by all our fears
+[1:24.0] don't say you're sorry
+[1:26.7] i'm more thoughtful than you think
+[1:31.1] our path is filled with cobbles
+[1:34.4] i've been the weakest link
+[1:38.1] stop the conversation
+[1:41.2] I'm stronger than before
+[1:44.8] Forget the hesitations
+[1:48.3] I thought you wanted more
+[1:52.0] more from life than this
+[1:54.8] but we refuse to hear
+[1:58.4] there's more to life than this
+[2:01.9] restrained by all our fears
+[2:05.7] please don't say that i'm forgettable
+[2:12.0] cause i don't think, i'm forgettable at all
+[2:32.9] don't turn your back on me`
       },
       {
         title: "Fur Elise", artist: "Blondshell",
@@ -144,7 +144,7 @@ don't turn your back on me`
       },
       {
         title: "DEEPSEEK", artist: "Grimes",
-        youtube: "https://youtu.be/RP-B7N9NNt4?si=A0CQGL5d6eCRtcr5", start: "2:44"
+        youtube: "https://youtu.be/RP-B7N9NNt4?si=A0CQGL5d6eCRtcr5", start: "2:44", offset: 1
       },
       {
         title: "I Love You but I Don't Like You", artist: "Keep Shelly In Athens",
@@ -161,7 +161,7 @@ don't turn your back on me`
       },
       {
         title: "Sometimes – Page St. Sound Lab Sessions", artist: "Shawn James, Damien Jurado, Ann Annie",
-        youtube: "https://youtu.be/TFbAme-vwBk?si=pscFvR4erwwSK6W9", start: "2:20",
+        youtube: "https://youtu.be/TFbAme-vwBk?si=pscFvR4erwwSK6W9", start: "2:20", offset: -2.5,
         lyrics: `[00:12.92] I'm used to being alone
 [00:19.42] There are times it gets too rough
 [00:25.64] Sometimes I get so discouraged
