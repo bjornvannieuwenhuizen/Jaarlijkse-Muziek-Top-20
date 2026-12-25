@@ -117,7 +117,7 @@ export default {
         youtube: "https://youtu.be/B026tgzZkVg?si=d50fk5mEyzFWZCMe", start: "1:39"
       },
       {
-        title: "Tongue", artist: "Fontaines D.C.", album: "Dopamine Chamber",
+        title: "Tongue", artist: "Fontaines D.C.", album: "Dopamine Chamber", cover: "covers/dopamine_chamber.jpg",
         youtube: "https://youtu.be/5OsIwKHppho?si=mb4wPnXLRtDM9xDK", start: "0:00"
       },
       {
@@ -162,14 +162,14 @@ export default {
       {
         title: "Whisper", artist: "Wings of Desire",
         youtube: "https://youtu.be/FJvNn_CxF9I?si=J9oGynWnI-TeIsJE", start: "0:50",
-        lyrics: `Under a sky, it waits for you
-In everything you ever wanted
-Your everlasting bruise
-It breathes you in, when you are low
-Don′t let it take, 'cause you don′t need it
-Your everlasting blues
-I heard your whisper
-I heard your whisper`
+        lyrics: `[0:29.8] Under a sky, it waits for you
+[0:35.4] In everything you ever wanted
+[0:43.0] Your everlasting bruise
+[0:52.4] It breathes you in, when you are low
+[0:58.1] Don′t let it take, 'cause you don′t need it
+[1:05.9] Your everlasting blues
+[1:13.1] I heard your whisper
+[2:47.8] I heard your whisper`
       },
       {
         title: "Dead Man Walking", artist: "Against The Current",
