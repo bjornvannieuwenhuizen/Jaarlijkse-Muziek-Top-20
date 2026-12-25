@@ -5,7 +5,7 @@ export default {
         youtube: "https://youtu.be/j89vJGGBY1w", start: "2:07"
       },
       {
-        title: "If You Turn Back Now (Live at Carnegie Hall)", artist: "Cameron Winter",
+        title: "If You Turn Back Now - Live at Carnegie Hall", artist: "Cameron Winter",
         youtube: "https://youtu.be/vPvXGmXHUTM", start: "1:32", offset: 8.0
       },
       {
@@ -21,7 +21,7 @@ export default {
         youtube: "https://youtu.be/cWJSi1qLWzE", start: "1:08"
       },
       {
-        title: "$0 (Live at Carnegie Hall)", artist: "Cameron Winter",
+        title: "$0 - Live at Carnegie Hall", artist: "Cameron Winter",
         youtube: "https://youtu.be/8YEi00mJoQc", start: "2:39"
       },
       {
