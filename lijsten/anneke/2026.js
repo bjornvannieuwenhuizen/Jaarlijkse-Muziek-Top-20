@@ -1,0 +1,127 @@
+export default {
+  songs: [
+      {
+        title: "As Above", artist: "Phoebe Bridgers",
+        youtube: "https://youtu.be/m9x6TAEEnQ0", start: "2:05"
+      },
+      {
+        title: "Best Days", artist: "The Clockworks",
+        youtube: "https://youtu.be/MV_2_tzfb8w", start: "0:50"
+      },
+      {
+        title: "Soon I Might Be Going", artist: "Neil Young & The Chrome Hearts",
+        youtube: "https://youtu.be/jnDHgQ4Xw6o", start: "0:25"
+      },
+      // 'vanaf het begin of bij 1:50'
+      {
+        title: "Stronger Together", artist: "Tori Amos",
+        youtube: "https://youtu.be/O8LPsY5HBp4", start: "0:00"
+      },
+      // zelfde video als Bjorn: lyrics en offset overgenomen
+      {
+        title: "Machine", artist: "Architects",
+        youtube: "https://youtu.be/z5e-Fud8Nxs", start: "0:46", offset: 5
+      },
+      {
+        title: "Knotted", artist: "Blondshell",
+        youtube: "https://youtu.be/pCJ76bmI-io", start: "1:12"
+      },
+      {
+        title: "Where Is Gone?", artist: "Fontaines D.C., ROSALÍA",
+        youtube: "https://youtu.be/JxS3kEhO4zk", start: "1:25"
+      },
+      {
+        title: "The Meaning of Flowers", artist: "Agnes Obel",
+        youtube: "https://youtu.be/AfHghNbUHIA", start: "0:28"
+      },
+      {
+        title: "Lies", artist: "Zach Bryan, Lana Del Rey",
+        youtube: "https://youtu.be/nhR-Ka-aKUs", start: "1:20"
+      },
+      {
+        title: "100 Levens", artist: "Stef Bos",
+        youtube: "https://youtu.be/vd7Xb1KmT-c", start: "1:04"
+      },
+      {
+        title: "What If", artist: "The Wanderer",
+        youtube: "https://youtu.be/CqxKSCyYIjc", start: "0:47"
+      },
+      {
+        title: "I Can't Wait", artist: "Phoebe Bridgers, Cameron Winter",
+        youtube: "https://youtu.be/hU-gnl8WLP0", start: "2:00"
+      },
+      {
+        title: "Everlasting", artist: "Armin van Buuren, SACHA",
+        youtube: "https://youtu.be/xBbOVxfFuMc", start: "1:35"
+      },
+      // zelfde video als Bjorn: lyrics en offset overgenomen
+      {
+        title: "Whisper Of A Dream", artist: "Holding Absence", album: "Modern Life is Lonely", cover: "covers/modern_life_is_lonely.jpg",
+        youtube: "https://youtu.be/o7QbtEsO3zE", start: "1:18",
+        lyrics: `[00:08.06]A shadow in the darkness, a whisper of a dream
+[00:14.69]I know it's far away, but there's a hope 'cause I believe
+[00:21.02]A slowly-fading memory, an underwater scream
+[00:27.78]I know it's far away, but there is peace for me
+[00:59.68]I saw a god, I saw a god offering me perfection
+[01:06.26]In a neon, in a neon, in a neon reflection
+[01:12.53]He pulled me awake as swift as he came
+[01:15.73]His wings took flight, never saw him again
+[01:19.54]And now I find myself alone, left to wonder if
+[01:24.67]The mannequins could speak
+[01:29.85]Surely they would use their lungs and scream
+[01:38.69]The cogs have begun to spin, a mite tunneled in my skin
+[01:44.48]It's hard to be whole, I'm mending a soul that I had broken
+[01:51.73]Or should I rejoin the rest and sleep through my innocence?
+[01:57.66]Being a human's more of a burden than I was hoping
+[02:08.00]Than I was hoping
+[02:18.07]I saw a god, I-I saw a god
+[02:21.19]I-I saw a god, but he looked and turned away
+[02:24.41]Pathetic and cold, an orphan alone in the open
+[02:31.07]I begged him to stay with me in the grey
+[02:33.90]Inanimate like a bird in a cage
+[02:37.85]But now I have no doubt at all
+[02:41.44]Yeah, I know that if
+[02:43.05]The mannequins could speak
+[02:48.27]Surely they would kick and fucking scream
+[02:57.07]The cogs have begun to spin, a mite tunneled in my skin
+[03:02.84]It's hard to be whole, I'm mending a soul that I had broken
+[03:10.07]Or should I rejoin the rest and sleep through my innocence?
+[03:15.97]Being a human's more of a burden than I was hoping
+[03:23.98]The sky cracked beneath my feet
+[03:27.53]Splitting at the seams
+[03:30.63]A shadow in the darkness
+[03:33.88]A whisper of a dream
+[03:50.16]A shadow in the darkness, a whisper of a dream
+[03:56.52]I know it's far away, but there's a hope 'cause I believe
+[04:03.07]A slowly-fading memory, an underwater scream
+[04:09.82]I know it's far away, but there is peace for me`
+      },
+      {
+        title: "Sleeping", artist: "Fenne Lily",
+        youtube: "https://youtu.be/Odp-5qacF9o", start: "0:00"
+      },
+      {
+        title: "Void", artist: "Alan Walker, Sorana",
+        youtube: "https://youtu.be/noqLtPf6M6A", start: "1:02"
+      },
+      {
+        title: "So Nearly", artist: "Lonely the Brave",
+        youtube: "https://youtu.be/pXWfW5mWUOA", start: "0:39"
+      },
+      // 'vanaf het begin of vanaf 2:17'
+      {
+        title: "In Violet", artist: "Searows",
+        youtube: "https://youtu.be/H5JN08Fb82A", start: "0:00"
+      },
+      {
+        title: "On This Christmas", artist: "Sufjan Stevens",
+        youtube: "https://youtu.be/R8MBM_wDZVo", start: "2:05"
+      },
+      // alleen op Spotify te vinden volgens Anneke; 'vanaf: maakt niet uit'
+      {
+        title: "Avenue", artist: "Matteo Myderwyk",
+        youtube: "", start: ""
+      },
+  ],
+  honorable: [],
+};
