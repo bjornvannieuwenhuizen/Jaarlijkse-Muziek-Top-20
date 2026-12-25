@@ -302,7 +302,7 @@ export default {
         youtube: "https://youtu.be/Wrq85CtBYh8?si=B3aaK723IkzQsAgL", start: "2:18"
       },
       {
-        titlee: "PROTOTYPE", artist: "Bring Me The Horizon, Sega Bodega, Sonic 4 Soundtrack", 
+        title: "PROTOTYPE", artist: "Bring Me The Horizon, Sega Bodega, Sonic 4 Soundtrack", 
         youtube: "https://youtu.be/uISnliKwvu8?si=nbpFwtMNi0HRP5Vo", start: "2:05",
         lyrics: `[00:13.27] Heartbeat banging on my chest like an SOS
 [00:18.72] It's the only thing telling me that I'm not done yet
