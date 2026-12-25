@@ -93,7 +93,7 @@ export default {
         youtube: "https://youtu.be/C5_BH-eCXzs?si=yMtISfEMnYP_iiTA", start: "1:42"
       },
       {
-        title: "This Will Divide Us", artist: "PRESIDENT", cover: "covers/blood_of_your_empire",
+        title: "This Will Divide Us", artist: "PRESIDENT", cover: "covers/blood_of_your_empire.jpg",
         youtube: "https://youtu.be/QDESAAAltJc?si=GIuFN4fS9zkTYaJa", start: "1:36"
       },
       {
