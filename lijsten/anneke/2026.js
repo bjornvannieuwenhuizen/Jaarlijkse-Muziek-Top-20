@@ -32,40 +32,40 @@ export default {
       },
       {
         title: "The Meaning of Flowers", artist: "Agnes Obel",
-        youtube: "https://youtu.be/1xnm4JQ3qD0?si=DNI7XlAlNFHT5yX9", start: "0:28"
+        youtube: "https://youtu.be/1xnm4JQ3qD0?si=DNI7XlAlNFHT5yX9", start: "1:03", offset: 35,
       },
       {
         title: "Lies", artist: "Zach Bryan, Lana Del Rey",
-        youtube: "https://youtu.be/0g0-CRq6lO0?si=Wk672LoPMSCwJH__", start: "1:20"
+        youtube: "https://youtu.be/0g0-CRq6lO0?si=Wk672LoPMSCwJH__", start: "1:20", offset: 2.4,
       },
       {
         title: "100 Levens", artist: "Stef Bos",
         youtube: "https://youtu.be/vd7Xb1KmT-c", start: "1:04",
-        lyrics:`Ik heb hier honderd levens zien passeren
-In dit huis, in deze kamers, in de tijd
-Ik heb hier honderd levens zien passeren
-En soms zag ik een deel van mij
-Zag de acteur die elke rol kon spelen
-Alleen soms zichzelf niet meer kon zijn
-Zag de coureur die nooit geleerd had op te geven
-En in de hel van het noorden de weg vond naar de eeuwigheid
-Ik heb hier honderd levens zien passeren
-In dit huis, in deze kamers, in de tijd
-Ik heb hier honderd levens zien passeren
-En soms zag ik een deel van mij
-Zag de verwarring van een politieke leider
-Schaakmat in zijn eigen labyrinth
-Zag een zanger die zichzelf was verloren
-Door de roem en het spotlicht dat verblind
-Ik heb hier honderd levens zien passeren
-In dit huis, in deze kamers, in de tijd
-Ik heb hier honderd levens zien passeren
-En soms zag ik een deel van mij
-Ik hoorde verhalen over schoonheid, verhalen van gemis
-Verhalen over wat ooit was en dat wat niet meer is
-Mm, mm-mm
-Ik heb hier honderd levens zien passeren
-Hier in dit huis van mij, hier in dit huis van mij`
+        lyrics:`[0:19.7] Ik heb hier honderd levens zien passeren
+[0:24.2] In dit huis, in deze kamers, in de tijd
+[0:29.5] Ik heb hier honderd levens zien passeren
+[0:34.3] En soms zag ik een deel van mij
+[0:45.7] Zag de acteur die elke rol kon spelen
+[0:50.8] Alleen soms zichzelf niet meer kon zijn
+[0:55.3] Zag de coureur die nooit geleerd had op te geven
+[0:59.4] En in de hel van het noorden de weg vond naar de eeuwigheid
+[1:05.7] Ik heb hier honderd levens zien passeren
+[1:09.8] In dit huis, in deze kamers, in de tijd
+[1:15.4] Ik heb hier honderd levens zien passeren
+[1:20.3] En soms zag ik een deel van mij
+[1:32.1] Zag de verwarring van een politieke leider
+[1:37.1] Schaakmat in zijn eigen labyrinth
+[1:41.9] Zag een zanger die zichzelf was verloren
+[1:45.1] Door de roem en het spotlicht dat verblindt
+[1:51.5] Ik heb hier honderd levens zien passeren
+[1:55.8] In dit huis, in deze kamers, in de tijd
+[2:01.2] Ik heb hier honderd levens zien passeren
+[2:06.1] En soms zag ik een deel van mij
+[2:13.0] Ik hoorde verhalen over schoonheid, verhalen van gemis
+[2:17.9] Verhalen over wat ooit was en dat wat niet meer is
+[2:25.5] Mm, mm-mm
+[2:35.2] Ik heb hier honderd levens zien passeren
+[2:40.1] Hier in dit huis van mij, hier in dit huis van mij`
       },
       {
         title: "What If", artist: "The Wanderer",
