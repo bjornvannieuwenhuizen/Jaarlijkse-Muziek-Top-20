@@ -40,6 +40,28 @@ button:hover{border-color:var(--accent)}
 .songs .tile:hover .mk i,.albums .tile:hover .mk::before{animation-duration:2.2s}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){.tile{animation:none}.songs .mk i,.albums .mk::before{animation:none!important}}
+#yinfo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+@media (max-width:700px){#yinfo{grid-template-columns:1fr}}
+.yc{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 14px;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid #2a2a2a}
+.yc>div:first-child{flex:1 1 180px}.yc b{font:600 1.15rem var(--serif);display:block}.yc small{color:var(--muted);display:block;margin-top:2px}
+.yc .go{flex:none;display:inline-block;text-decoration:none;color:#000;background:var(--accent);border-radius:99px;padding:8px 16px;font-size:.95rem;border:0;cursor:pointer}
+.yc .go.dim{background:#2a2a2a;color:var(--muted);cursor:default}
+.yc .sm{flex:none;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.yc .sm button{padding:6px 12px;font-size:.85rem}
+#statv{position:relative;margin-top:22px}
+#statv .warn{color:var(--muted);font-size:.9rem;margin:12px 0 16px}
+#sgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:700px){#sgrid{grid-template-columns:1fr}}
+.sc{background:rgba(255,255,255,.03);border:1px solid #2a2a2a;border-radius:18px;padding:18px 20px}
+.sc.wide{grid-column:1/-1}
+.sc h3{font:600 1.25rem var(--serif);margin:0}.sc .sub{color:var(--muted);font-size:.85rem;margin:.2em 0 12px}
+.sc ol{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.sc li{position:relative;display:flex;gap:10px;align-items:baseline;padding:5px 8px;border-radius:8px;overflow:hidden}
+.sc li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w,0%);background:var(--bc,rgba(255,255,255,.08));opacity:.5;z-index:0}
+.sc li>*{position:relative;z-index:1}
+.sc .r{flex:none;width:1.6em;text-align:right;color:var(--muted);font:600 .95rem var(--serif)}
+.sc .t{flex:1;min-width:0;overflow-wrap:anywhere}.sc .t i{font-style:normal;color:var(--muted);font-size:.85em}
+.sc .v{flex:none;color:var(--muted);font-size:.85rem;white-space:nowrap}
 #menu label{display:block;margin:22px 0 0;color:var(--muted)}
 #stage{height:100%;display:flex;flex-direction:column}
 #card{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;padding:24px}
@@ -120,6 +142,8 @@ body.fs #bar{opacity:0}body.fs #bar:hover{opacity:1}
   <div id="byear" aria-hidden="true"></div>
   <header><h1>Top 20’s</h1><p>Kies een jaar en daarna een lijst.</p></header>
   <div id="years"></div>
+  <div id="yinfo"></div>
+  <div id="statv" hidden></div>
   <div id="cols">
     <div class="col songs"><h2>Nummers</h2><p class="sub">De top 20 nummers van het jaar</p><div class="grid" id="ls"></div></div>
     <div class="col albums"><h2>Albums</h2><p class="sub">De top 20 albums van het jaar</p><div class="grid" id="la"></div></div>
@@ -147,6 +171,8 @@ body.fs #bar{opacity:0}body.fs #bar:hover{opacity:1}
    ===================================================================== */
 const PEOPLE=["André","Anneke","Mirte","Karlijn","Sonali","Arienne","Bjorn"];
 const YEARS=[2026,2025,2024,2023];
+/* SPOTIFY: de link naar de playlist per jaar. Maak de playlist in Spotify, kies Delen > Link kopiëren en plak hem hier. */
+const SPOTIFY={2026:"https://open.spotify.com/playlist/5GAbUV2QlkiMkDVxWi9WTm?si=470058d01306421f",2025:"",2024:"",2023:""};
 /* ===================== HIERMEE HOEF JE NIETS TE DOEN ===================== */
 
 const MOBILE=matchMedia("(pointer:coarse)").matches;
@@ -622,12 +648,94 @@ $("bmenu").onclick=()=>{if(AU)AU.pause();if(player&&ready)player.stopVideo();[0,
 const COLORS=["#ff6b6b","#ffa94d","#ffd43b","#69db7c","#38d9a9","#4dabf7","#b197fc"];
 const LISTS=[],errs=[];
 const slug=n=>n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-");
-let yr=null;
+let yr=null,view="home";
+const split=a=>String(a).split(/,\s+(?!the\b)|\s+&\s+|\s+feat\.?\s+|\s+x\s+/i).map(x=>x.trim()).filter(Boolean);
+const songKey=(a,t)=>norm(split(a)[0])+"|"+norm(String(t).replace(/\s*[(\[][^)\]]*[)\]]/g,""));
+function yearSongs(y){ /* alle nummers van alle top 20's van dit jaar, ontdubbeld */
+  const m={};
+  LISTS.filter(L=>L.year===y&&L.kind==="songs").forEach(L=>L.songs.slice(0,MAXT).forEach(x=>{
+    if(x.audio)return; /* eigen audio (AI) staat niet op Spotify */
+    const k=songKey(x.artist,x.title);(m[k]=m[k]||{artist:x.artist,title:x.title,n:0}).n++}));
+  return Object.values(m);
+}
+const copyTxt=(t,btn)=>{const ok=()=>{const o=btn.textContent;btn.textContent="Gekopieerd!";setTimeout(()=>btn.textContent=o,1800)};
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(ok,()=>prompt("Kopieer deze lijst:",t))};
+function mk(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function renderYinfo(){
+  const el=$("yinfo");el.innerHTML="";if(!yr)return;
+  const songs=yearSongs(yr),c1=mk("div","yc"),w1=mk("div"),link=SPOTIFY[yr];
+  w1.append(mk("b",0,"Spotify-playlist "+yr),mk("small",0,songs.length?`Alle ${songs.length} nummers uit de top 20’s`:"Nog geen nummers dit jaar"));
+  const sm=mk("div","sm");
+  if(link){const a=mk("a","go","Open in Spotify");a.href=link;a.target="_blank";a.rel="noopener";sm.append(a)}
+  else sm.append(mk("span","go dim","Link volgt"));
+  if(songs.length){
+    const txt=songs.map(x=>x.artist+" - "+x.title).join("\n");
+    const b=mk("button",0,"Kopieer lijst");b.title="Alle nummers als tekst, om in een Spotify-importtool te plakken";b.onclick=()=>copyTxt(txt,b);sm.append(b);
+    const d=mk("button",0,"Download");d.onclick=()=>{const u=URL.createObjectURL(new Blob([txt],{type:"text/plain"})),a=document.createElement("a");a.href=u;a.download=`top20-nummers-${yr}.txt`;a.click();URL.revokeObjectURL(u)};sm.append(d);
+  }
+  c1.append(w1,sm);
+  const c2=mk("div","yc"),w2=mk("div");
+  w2.append(mk("b",0,"Statistieken "+yr),mk("small",0,"Artiesten, favorieten, smaakmatch. Spoilers!"));
+  const sb=mk("button","go","Bekijk →");sb.onclick=()=>{view="stats";menuLists()};
+  c2.append(w2,sb);el.append(c1,c2);
+}
+function statsFor(y){
+  const sl=LISTS.filter(L=>L.year===y&&L.kind==="songs"),al=LISTS.filter(L=>L.year===y&&L.kind==="albums");
+  const art={},song={},alb={},ppl={};
+  const addArt=(name,pts,p,kind,key)=>split(name).forEach(n=>{const k=norm(n);if(!k)return;
+    const a=art[k]=art[k]||{n,pts:0,s:new Set(),al:new Set(),p:new Set()};a.pts+=pts;a[kind].add(key);a.p.add(p)});
+  sl.forEach(L=>{const P=ppl[L.name]=ppl[L.name]||{songs:new Set(),arts:new Set(),first:null};
+    L.songs.slice(0,MAXT).forEach((x,k)=>{if(x.audio)return; /* AI-liedjes tellen niet mee */
+      const key=songKey(x.artist,x.title),pts=MAXT-k;
+      const o=song[key]=song[key]||{t:x.title,a:x.artist,pts:0,by:[]};o.pts+=pts;o.by.push(L.name);
+      addArt(x.artist,pts,L.name,"s",key);P.songs.add(key);split(x.artist).forEach(n=>P.arts.add(norm(n)));if(!P.first)P.first=x})});
+  al.forEach(L=>L.albums.slice(0,MAXT).forEach((x,k)=>{const key=norm(mainArtist(x.artist))+"|"+norm(x.title),pts=MAXT-k;
+    const o=alb[key]=alb[key]||{t:x.title,a:x.artist,pts:0,by:[]};o.pts+=pts;o.by.push(L.name);addArt(x.artist,pts,L.name,"al",key)}));
+  return{art,song,alb,ppl,ns:sl.length,na:al.length};
+}
+function renderStats(){
+  const V=$("statv");V.innerHTML="";
+  const back=mk("button",0,"← Terug naar de lijsten");back.onclick=()=>{view="home";menuLists()};
+  V.append(back,mk("p","warn",`Let op: spoilers! Punten: een nummer of album op plek 1 krijgt ${MAXT} punten, plek 20 krijgt 1 punt.`));
+  const S=statsFor(yr);
+  if(!S.ns&&!S.na){V.append(mk("p","none","Nog geen lijsten dit jaar."));return}
+  const g=mk("div");g.id="sgrid";V.append(g);
+  const card=(title,sub,rows,wide)=>{
+    const c=mk("div","sc"+(wide?" wide":"")),ol=mk("ol");c.append(mk("h3",0,title));if(sub)c.append(mk("p","sub",sub));
+    const mx=Math.max(1,...rows.map(r=>r.w||0));
+    rows.forEach((r,k)=>{const li=mk("li");li.style.setProperty("--w",(r.w?r.w/mx*100:0)+"%");
+      li.append(mk("span","r",r.r!=null?r.r:k+1));const t=mk("span","t",r.t);if(r.sub)t.append(" ",mk("i",0,r.sub));li.append(t);
+      if(r.v)li.append(mk("span","v",r.v));ol.appendChild(li)});
+    if(!rows.length)ol.append(mk("li",0,"Nog niets"));c.append(ol);g.append(c)};
+  const nl=(n,a,b)=>n+" "+(n===1?a:b);
+  const arts=Object.values(S.art).sort((a,b)=>b.pts-a.pts||(b.s.size+b.al.size)-(a.s.size+a.al.size)).slice(0,10);
+  card("Top 10 artiesten","Hoogst geëindigd: punten uit alle nummer- en albumlijsten",arts.map(a=>({t:a.n,w:a.pts,v:a.pts+" pt · "+[a.s.size?nl(a.s.size,"nummer","nummers"):"",a.al.size?nl(a.al.size,"album","albums"):""].filter(Boolean).join(", ")})));
+  const most=Object.values(S.art).filter(a=>a.s.size>1).sort((a,b)=>b.s.size-a.s.size||b.pts-a.pts).slice(0,10);
+  card("Artiesten met de meeste nummers","Aantal verschillende nummers in de top 20’s",most.map(a=>({t:a.n,w:a.s.size,v:nl(a.s.size,"nummer","nummers")+" · "+nl(a.p.size,"lijst","lijsten")})));
+  const songs=Object.values(S.song).sort((a,b)=>b.by.length-a.by.length||b.pts-a.pts).slice(0,10);
+  card("Top 10 nummers","Meest gekozen: in de meeste top 20’s (bij gelijk: de meeste punten)",songs.map(x=>({t:x.t,sub:x.a,w:x.by.length*100+x.pts/100,v:nl(x.by.length,"lijst","lijsten")+" · "+x.pts+" pt"})));
+  const albs=Object.values(S.alb).sort((a,b)=>b.by.length-a.by.length||b.pts-a.pts).slice(0,10);
+  card("Top 10 albums","Meest gekozen: in de meeste album-top 20’s",albs.map(x=>({t:x.t,sub:x.a,w:x.by.length*100+x.pts/100,v:nl(x.by.length,"lijst","lijsten")+" · "+x.pts+" pt"})));
+  const names=Object.keys(S.ppl),pairs=[];
+  for(let i=0;i<names.length;i++)for(let j=i+1;j<names.length;j++){
+    const A=S.ppl[names[i]],B=S.ppl[names[j]];
+    const ss=[...A.songs].filter(k=>B.songs.has(k)).length,aa=[...A.arts].filter(k=>B.arts.has(k)).length;
+    pairs.push({t:names[i]+" & "+names[j],ss,aa})}
+  pairs.sort((a,b)=>b.ss-a.ss||b.aa-a.aa);
+  card("Smaakmatch","Wie hebben dezelfde nummers en artiesten gekozen?",pairs.slice(0,5).map(p=>({t:p.t,w:p.ss*10+p.aa,v:nl(p.ss,"nummer","nummers")+" · "+nl(p.aa,"artiest","artiesten")})));
+  const uniq=names.map(n=>({n,u:[...S.ppl[n].songs].filter(k=>S.song[k].by.length===1).length,tot:S.ppl[n].songs.size})).sort((a,b)=>b.u/b.tot-a.u/a.tot);
+  card("Meest eigenzinnig","Aandeel nummers dat niemand anders koos",uniq.map(x=>({t:x.n,w:x.u/x.tot,v:x.u+" van "+x.tot})));
+  card("Alle nummers 1","De favoriet van iedereen",names.filter(n=>S.ppl[n].first).map(n=>({r:"★",t:S.ppl[n].first.title,sub:S.ppl[n].first.artist,v:n})),true);
+}
+
 function menuLists(){
   $("errs").textContent=errs.join(" · ");
   const years=[...new Set(LISTS.map(L=>L.year))].sort((a,b)=>b-a);
   if(!years.includes(yr))yr=years[0];
   $("byear").textContent=yr||"";
+  $("cols").hidden=$("yinfo").hidden=view==="stats";$("statv").hidden=view!=="stats";
+  $("menu").querySelector("label").hidden=view==="stats";
+  if(view==="stats")renderStats();else renderYinfo();
   $("years").innerHTML="";
   years.forEach(y=>{const b=document.createElement("button");b.textContent=y;b.className=y===yr?"on":"";b.onclick=()=>{yr=y;menuLists()};$("years").appendChild(b)});
   [["songs","ls","Nog geen nummerlijsten dit jaar."],["albums","la","Nog geen albumlijsten dit jaar."]].forEach(([kind,id,none])=>{
